@@ -1,0 +1,6 @@
+cluster,top_words,count
+0,"['teste', 'principal', 'empresa', 'informática', 'objetivo', 'esfera', 'pode', 'definido', 'principalmente', 'informação']",60
+1,"['dados', 'evolução', 'relação', 'considerando', 'alternativa', 'assinale', 'uso', 'correta', 'corretamente', 'finalidade']",51
+2,"['valor', 'tensão', 'laboratório', 'base', 'potência', 'corrente', 'técnico', 'primeira', 'sistema', 'circuito']",42
+3,"['brasil', 'texto', 'sobre', 'alternativa', 'correta', 'assinale', 'contexto', 'base', 'considerando', 'social']",73
+4,"['the', 'text', 'in', 'and', 'ut', 'of', 'is', 'to', 'qui', 'her']",9

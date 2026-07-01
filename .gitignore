@@ -1,0 +1,33 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
+
+# --- LaTeX ---
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+*.pdf
+# Keep the final compiled article PDF
+!Artigo_CC_Mineracao.pdf
+
+# --- OS & System ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- IDE & Agents ---
+.vscode/
+.idea/
+.antigravitycli/

@@ -1,0 +1,869 @@
+Tenho que fazer esse trabalho final 
+Projeto Final
+1) Escolha um dataset 
+a) escolha algum apropriado para sua pesquisa, ou procure um online, por exemplo no Kaggle, do UCI
+Machine Learning Repository ou Google Dataset Search.
+b) Dê preferência para datasets com um nível bom de profundidade e complexidade. Na dúvida, 
+consulte seu orientador ou o professor da disciplina.
+2) Aplique técnicas exploratórias de Mineração de Dados
+a) Pré-processamento, análise estatística dos dados, visualização (histogramas, scatter plots, box plots, 
+etc).
+3) Aplique técnicas de Aprendizado de Máquina
+a) Escolha pelo menos uma técnica. Classificação, Clusterização/Agrupamento, mineração de regras 
+de Associação, Regressão.
+b) Analise os hiperparâmetros usados.
+c) Justifique sua escolha da(s) técnica(s) e do(s) algoritmo(s).
+4) Faça um relatório
+a) Documente o processo e seus resultados na forma de um artigo, usando o modelo do IEEE para 
+papers de conferência.
+b) Submeta o PDF e seu código como entrega do projeto
+
+Conversando com meu professor cheguei nessa ideia 
+Professor pensei assim... Como a plataforma ainda é nova, não temos respostas dos alunos para fazer análises ou associação entre acertos e erros.
+As questões cadastradas foram criadas por aproximadamente 60 professores do IFTM.Logo fiz essa  query com algumas linhas 
+SELECT 
+    q.id AS questao_id,
+    q.corpo AS texto_questao,
+    STRING_AGG(al.corpo, ' | ') AS alternativas_texto,
+    a.nome AS area,
+    d.nome AS disciplina,
+    ass.nome AS assunto,
+    u.nome as criador
+FROM questao q
+    INNER JOIN pluri.area a ON a.id = q.area_id
+    INNER JOIN questao_assunto qa ON qa.questao_fk_id = q.id
+    INNER JOIN pluri.assunto ass ON ass.id = qa.assunto_fk_id
+    INNER JOIN pluri.questao_disciplina qd ON q.id = qd.questao_fk_id
+    INNER JOIN pluri.disciplina d ON d.id = qd.disciplina_fk_id
+    inner join pluri.usuario u on u.id = q.usuario_fk_id
+    LEFT JOIN pluri.alternativa al ON al.questao_fk_id = q.id
+GROUP BY 
+    q.id, 
+    q.corpo, 
+    a.nome, 
+    d.nome, 
+    ass.nome,
+    u.nome
+order by a.nome;
+90,"<p data-start=""126"" data-end=""176"">Uma empresa atua em diferentes frentes de mercado:&nbsp; &nbsp;&nbsp;</p><ul><li><span style=""font-size: 1rem;"">Produz milhares de unidades idênticas de um produto diariamente, com pouca variação.&nbsp; &nbsp;&nbsp;</span></li><li><span style=""font-size: 1rem;""><br></span></li><li>Fabrica bolos sob encomenda em quantidades limitadas, variando sabores e tamanhos</li><li><br></li><li>Desenvolve campanhas publicitárias exclusivas para cada cliente, com início, meio e fim bem definidos.</li>
+</ul>
+<p data-start=""460"" data-end=""523"">Com base nos tipos de produção, assinale a alternativa correta:</p>","Produção por projeto – Produção em massa – Produção em lote  | <p data-start=""539"" data-end=""600"">Produção em massa – Produção em lote – Produção por projeto</p>  | Produção contínua – Produção por projeto – Produção em massa  | Produção em lote – Produção em massa – Produção contínua ",ADMINISTRAÇÃO,"Produção, Estoque e Logística",Sistemas de produção,Bianca Soares Oliveira Gon‡alves
+91,"<p>Segundo&nbsp;Henry Mintzberg, administrar é o processo que compreende três&nbsp; categorias principais de papéis, que são:&nbsp;</p>"," <div><span style=""font-size: 1rem;"">Orientar subordinados, relacionar fornecedores e fazer política interna.</span></div> |  <div><span style=""font-size: 1rem;"">Marketing externo, marketing direto e tomar decisões.</span></div> | <div><span style=""font-size: 1rem;"">Relações públicas, comunicação direta e delegação de autoridade.</span></div>  | <p>Tomar decisões, administrar pessoas e trabalhar com informações.</p>",ADMINISTRAÇÃO,Fundamentos e Processos Operacionais Administrativos,Visão geral da Administração,Márcio Antônio Martins Santana
+100,"<p>O marketing, a publicidade, a propaganda e as vendas são conceitos relacionados, mas com funções distintas dentro das organizações. Entender essas diferenças é fundamental para uma atuação estratégica no mercado. Analise as assertivas abaixo e marque a alternativa que representa a sequência correta:</p><p>I.&nbsp; Marketing envolve o planejamento estratégico para identificar necessidades e gerar valor ao cliente.</p><p>II. Publicidade refere-se à divulgação paga de produtos ou serviços com objetivo comercial.</p><p>III. Propaganda tem como principal objetivo promover ideias, causas ou valores, não necessariamente produtos.</p><p>IV. Vendas correspondem ao processo de análise de mercado e definição de público-alvo.</p>","V, V, F, F  | V, V, V, F  | F, V, V, F  | <font face=""Times New Roman, serif"">V, F, V, V</font>",ADMINISTRAÇÃO,Marketing,Marketing: conceitos básicos,MARAISA DA SILVA SOARES COSTA
+101,"<div>No contexto empresarial, diferentes ações podem ser classificadas como marketing, publicidade, propaganda ou vendas. A correta identificação dessas atividades contribui para decisões mais estratégicas. Analise as assertivas:</div><div><span style=""font-size: 1rem;""><br></span></div><div><span style=""font-size: 1rem;"">I. Realizar pesquisa de mercado para entender o comportamento do consumidor é uma atividade de marketing.</span></div><div><br></div><div>II. Oferecer descontos e negociar condições com o cliente caracteriza a atividade de vendas.</div><div><br></div><div>III. Campanhas que incentivam hábitos saudáveis são exemplos de publicidade.</div><div><br></div><div>IV. Anúncios pagos em redes sociais são exemplos de publicidade.</div><div><br></div><div>Alternativas de respostas:</div><div><br></div>","<span style=""font-size:12.0pt;line-height:107%;
+font-family:&quot;Times New Roman&quot;,serif;mso-fareast-font-family:&quot;Times New Roman&quot;;
+mso-ansi-language:PT-BR;mso-fareast-language:PT-BR;mso-bidi-language:AR-SA"">V, F, V, V</span>  | V, V, F, V  | V, V, V, F  | F, V, V, F ",ADMINISTRAÇÃO,Marketing,Marketing: conceitos básicos,MARAISA DA SILVA SOARES COSTA
+102,"<div>O empreendedorismo é frequentemente associado à criação de negócios, mas seu conceito é mais amplo e envolve diferentes dimensões. Considerando essa perspectiva, analise as assertivas:</div><div><br></div><div>I. O empreendedorismo envolve a capacidade de identificar oportunidades e mobilizar recursos para transformá-las em valor.&nbsp;</div><div><br></div><div>II. O empreendedorismo está restrito à criação de empresas com fins lucrativos.</div><div><br></div><div>III. Empreender implica lidar com incertezas e assumir riscos calculados.</div><div><br></div><div>IV. O comportamento empreendedor pode ser desenvolvido apenas por indivíduos que possuem características inatas.</div><div><br></div><div>Alternativas de respostas:</div><div><br></div>","V, V, V, F  | V, F, V, F  | F, V, V, V  | V, F, F, V ",ADMINISTRAÇÃO,Empreendedorismo,Introdução ao Empreendedorismo,MARAISA DA SILVA SOARES COSTA
+109,"<p>Leia o trecho da reportagem do SEBRAE (2025) e marque a alternativa correta. Você provavelmente já sabe que, para empreender, não é necessário ser dono do seu negócio. Muitas pessoas têm características empreendedoras e atuam dentro de empresas como colaboradores. Esses profissionais são conhecidos como ________________ e podem estar presentes em qualquer empresa, independentemente do tamanho dela. Por isso, o conceito de ___________________ diz respeito a um conjunto de ações ou procedimentos em um negócio já existente, visando à maximização de resultados, com base em pilares como inovação, criação e renovação.&nbsp;De acordo com o contexto deste trecho da reportagem do SEBRAE, o referido Empreendedor trata-se do:</p><p></p>",Empreendedor Serial | Empreendedor Herdeiro | Empreendedor por Oportunidade | Empreendedor Corporativo,ADMINISTRAÇÃO,Empreendedorismo,Tipos de Empreendedorismos,Márcio Viana Rolim
+110,"<p></p><p>Leia um trecho da reportagem do Canal UOL e marque a alternativa correta. Raphael Mattos e seu sócio levaram um ""não"" dos jurados do reality de negócios ""Shark Tank"", contou o administrador no ""Divã de CNPJ"". No programa, empreendedores apresentam seus negócios em busca de investimento de grandes empresários brasileiros, os ""tubarões"". Em 2024, Raphael decidiu criar o próprio reality de empreendedores, o ""Negócios em Choque"". Com seu canal no YouTube sobre empreendedorismo [...], ele construiu autoridade no assunto e levou pra frente o desejo de investir em negócios que passaram pela fase de idealização, mas não sabem como crescer. “Eu quero uma empresa que já está funcionando, entre 5 e 20 funcionários, faturando de 400 mil a 2 milhões ano, mas que já está no joelho da curva da escala. [...]. Raphael Mattos. Com um grupo de mentores, o ""Negócios em Choque"" quer investir em 20 empresas com um fundo de 3 milhões na primeira rodada de investimentos. ""A gente montou um programa mesmo, com pitch, a nossa bancada, estilo Shark Tank, os empreendedores vêm, trazem os produtos”.&nbsp;</p><p></p><p></p><p>Essencialmente a reportagem trata do tema:</p>",Empreendedorismo Corporativo | Empreendedor de Negócio Social | Empreendedor de Próprio Negócio | Empreendedor de Franquias,ADMINISTRAÇÃO,Empreendedorismo,Introdução ao Empreendedorismo,Márcio Viana Rolim
+111,"<p>Leia um trecho da reportagem da Revista Veja.</p><p>Nos anos 90, a revista CLAUDIA, da Editora Abril, publicou uma série de reportagens que fiz intitulada O Brasil que dá certo. As matérias venceram o Grande Prêmio Ayrton Senna de Jornalismo, um dos mais importantes prêmios de jornalismo do país na época. A ideia da série, que mais tarde virou uma coluna fixa na revista, era mostrar como pessoas comuns encontravam soluções simples e extraordinárias para problemas sociais complexos.&nbsp; (...)</p><p>Nessa época, praticamente não se falava em “empreendedorismo social”. Apesar de o termo ter sido criado em 1980, por Bill Drayton, fundador da Ashoka, para identificar negócios inovadores para enfrentar grandes problemas sociais, o tema só entrou definitivamente para a agenda do país, em 2005, com o Prêmio Empreendedor Social.</p><p>BONS EXEMPLOS</p><p>Realizada pelo jornal Folha de S.Paulo, em parceria com a Fundação Schwab, braço do Fórum Econômico Mundial, a premiação completou 20 anos, na terça-feira passada (12/11/2024), numa cerimônia emocionante que me fez lembrar desse Brasil que dá certo. Uma nação à parte, construída por milhares de pessoas comuns e anônimas que acreditaram no seu sonho de transformar o país e começaram a fazer isso no bairro e na cidade em que vivem.&nbsp; (...)</p><p>Exemplos não faltam. Neste ano, o prêmio teve entre os finalistas na categoria Inovadores Sociais do Ano iniciativas de uso de inteligência artificial para melhorar a redação de alunos no Enem (Letrus); de inclusão bancária e antecipação de pagamento para trabalhadores precarirzados, como entregadores (Trampay), e de restauração de terra degradadas em biomas ameaçados (Belterra Agrofloresta). Venceu a Belterra, startup que substituiu pasto e monocultura, em áreas desmatadas de sete estados, por agroflorestas.</p><p>Na categoria Soluções que Inspiram, o júri escolheu Simony César como vencedora. Vítima de violência em uma parada de ônibus e filha de ex-cobradora, Simony usa tecnologia contra a importunação sexual no transporte. Quando chega uma denúncia, o sistema Nina alerta as autoridades e as equipes de videomonitoramento, que podem resgatar imagens do que aconteceu. A vítima recebe o registro da denúncia e orientações para suporte psicossocial e jurídico. Ainda em estágio de desenvolvimento, a plataforma Super Nina já beneficia 550 mil usuários que circulam diariamente na frota de 1.300 ônibus de Fortaleza. Cerca de 3 mil denúncias de assédio sexual foram registradas em 18 meses de operação da plataforma, e 10% delas viraram inquérito policial. (...)</p><p>O trecho da reportagem da Revista Veja reforça o objetivo do Empreendedorismo Social, que é:</p><p></p>","<span style=""line-height: 107%;"">Serem
+reconhecidas em prêmios organizados por empresas de mídias.</span> | <span style=""line-height: 107%;"">Transformar
+projetos sociais em negócios sociais.</span>  | <span style=""line-height: 107%;"">Resolver
+todos os problemas sociais porque o governo não tem recursos financeiros para
+isso.</span>  | <span style=""line-height: 107%; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;"">Criar soluções inovadoras para resolver
+problemas sociais, ambientais e econômicos, gerando impacto positivo na
+sociedade.</span> ",ADMINISTRAÇÃO,Empreendedorismo,Empreendedorismo social,Márcio Viana Rolim
+135,"<p data-start=""197"" data-end=""525"">Um pesquisador da área de química desenvolveu, em laboratório, um catalisador enzimático capaz de acelerar a degradação de resíduos industriais tóxicos, reduzindo significativamente o impacto ambiental. Ao perceber a aplicabilidade da descoberta, ele decidiu criar uma empresa para oferecer a tecnologia a indústrias químicas.</p>
+<p data-start=""527"" data-end=""871"">No entanto, ao longo do processo, enfrentou entraves regulatórios, resistência de empresas acostumadas a métodos tradicionais e a necessidade de adaptar sua inovação para viabilidade econômica em larga escala. Para superar esses desafios, buscou parcerias estratégicas, reformulou seu modelo de negócio e participou de programas de incubação.</p>
+<p data-start=""873"" data-end=""1062"">Considerando o contexto apresentado, a característica empreendedora MAIS diretamente associada à decisão estratégica do pesquisador de reformular seu modelo de negócio está relacionada à:</p>","Capacidade de assumir riscos calculados, ao investir em uma tecnologia ainda não consolidada no mercado.  | Flexibilidade e adaptação, ao ajustar sua proposta de valor diante das exigências do mercado e do ambiente regulatório. | Orientação para metas, ao focar na expansão rápida da empresa no setor industrial.  | Busca por independência, ao optar por empreender em vez de seguir carreira acadêmica tradicional. ",ADMINISTRAÇÃO,Empreendedorismo,Características empreendedoras,Bianca Soares Oliveira Gon‡alves
+156,<p>Entre os atos pertinentes ao registro público de empresas mercantis inclui-se:</p>,"<p>A inscrição do empresário, mediante requerimento, do qual constará apenas o seu nome, nacionalidade, residência, estado civil e, se casado sob o regime de comunhão universal de bens, o nome e a qualificação do cônjuge.</p> | <p>A inscrição do empresário, mediante requerimento, do qual, entre outros requisitos, constarão o capital, o objeto e a sede da empresa.</p> | <p>A averbação de quem exerce atividade artística com o concurso de auxiliares ou colaboradores, ainda que o exercício da profissão não constitua elemento de empresa.</p> | <p>A firma, com a respectiva assinatura autógrafa que não poderá ser substituída por assinatura autenticada com certificação digital ou qualquer outro meio de identificação.</p>",ADMINISTRAÇÃO,Direito e Legislação Aplicada,Legislação Empresarial: Registro de empresas,Aloísio Pereira Júnior
+157,"<p>A partir da identificação de oportunidade de mercado, uma pessoa física passou a exercer, de modo habitual e profissional, atividade econômica organizada voltada à produção de bens, estruturando fatores de produção e assumindo os riscos inerentes ao empreendimento. Para regularizar a atividade desenvolvida, providenciou o devido registro perante a Junta Comercial competente, passando a atuar formalmente no ambiente empresarial. Diante desse cenário, discutiu-se o enquadramento jurídico da atividade exercida à luz das disposições do Código Civil.<br>À luz do Código Civil, assinale a alternativa CORRETA.</p>",<p>O exercício da atividade econômica impede a caracterização como empresário individual.</p> | <p>&nbsp;A pessoa enquadra-se no conceito legal de empresário.</p> | <p>O empresário somente pode ser pessoa jurídica.</p> | <p>O registro na junta comercial descaracteriza a atividade empresarial.&nbsp;</p>,ADMINISTRAÇÃO,Direito e Legislação Aplicada,Legislação Empresarial: Registro de empresas,Aloísio Pereira Júnior
+158,"<p>A noção de cidadania, como compreendida no ordenamento democrático brasileiro, abrange o exercício pleno dos direitos civis, políticos e sociais garantidos pela Constituição Federal (CF). Acerca do tema, a cidadania:</p>",<p>Plena está condicionada ao pagamento regular de tributos e à ausência de registros criminais.</p> | <p>É sinônimo de nacionalidade e se restringe ao direito de votar e ser votado em eleições oficiais.</p> | <p>Envolve o direito à propriedade privada e ao lucro como eixos centrais da estrutura democrática.&nbsp;</p> | <p>Refere-se à capacidade de exercer direitos e deveres na vida coletiva com base na dignidade e na participação social.</p>,ADMINISTRAÇÃO,Noções de Direito,Noções de Direito: Princípios e Fontes do Direito; Estado democrático de Direito,Aloísio Pereira Júnior
+159,"<p>Os debates atuais sobre a condição humana destacam temas sobre questões sociais, de grande relevância para a população de todo o mundo. Esses princípios orientam políticas públicas e a organização das sociedades democráticas, especialmente diante das transformações econômicas, tecnológicas e culturais. No contexto contemporâneo, documentos institucionais brasileiros expressam valores que buscam assegurar direitos básicos a todos os indivíduos, independentemente de suas condições sociais. Analise o excerto a seguir:<br>""_______, _______ e _______ constituem fundamentos essenciais da vida em sociedade, assegurando a todos os indivíduos condições mínimas para o exercício da cidadania e da dignidade humana.""<br><br>Qual alternativa completa corretamente o texto?&nbsp;</p>",<p>Liberdades econômicas - propriedade privada - consumo&nbsp;</p> | <p>Princípios religiosos - fé individual - moral coletiva&nbsp;</p> | <p>Valores morais - costumes sociais - tradições culturais&nbsp;</p> | <p>Direitos fundamentais - cidadania - dignidade humana&nbsp;</p>,ADMINISTRAÇÃO,Noções de Direito,Noções de Direito: Princípios e Fontes do Direito; Estado democrático de Direito,Aloísio Pereira Júnior
+198,"<p>O conceito de razão é fundamental para descrever relações entre grandezas. Na Geografia, a escala <span class=""note-math""><annotation encoding=""application/x-tex"">\left({E}\right)</annotation></span> relaciona a medida no mapa <span class=""note-math""><annotation encoding=""application/x-tex"">\left({d}\right)</annotation></span> com a medida real <span class=""note-math""><annotation encoding=""application/x-tex"">\left({D}\right)</annotation></span>. Na Física, a velocidade média <span class=""note-math""><annotation encoding=""application/x-tex"">\left({V_m}\right)</annotation></span>&nbsp;relaciona a distância percorrida <span class=""note-math""><annotation encoding=""application/x-tex"">\left({\Delta S}\right)</annotation></span>&nbsp;com o tempo gasto <span class=""note-math""><annotation encoding=""application/x-tex"">\left({\Delta t}\right)</annotation></span>. Analise os três problemas abaixo:</p><p><span class=""note-math""><annotation encoding=""application/x-tex"">{1}</annotation></span>. Um mapa possui escala <span class=""note-math""><annotation encoding=""application/x-tex"">{1:200.000}</annotation></span>. Se a distância entre duas cidades no mapa é de <span class=""note-math""><annotation encoding=""application/x-tex"">{5}\ {cm}</annotation></span>, a distância real entre elas é de <span class=""note-math""><annotation encoding=""application/x-tex"">{10}\ {km}</annotation></span>.</p><p><span class=""note-math""><annotation encoding=""application/x-tex"">{2}</annotation></span>. Um corredor percorre <span class=""note-math""><annotation encoding=""application/x-tex"">{3}\ {km}</annotation></span>&nbsp;em <span class=""note-math""><annotation encoding=""application/x-tex"">{15}</annotation></span> minutos. Sua velocidade média é de <span class=""note-math""><annotation encoding=""application/x-tex"">{12}\ {km/h}</annotation></span>.</p><p><span class=""note-math""><annotation encoding=""application/x-tex"">{3}</annotation></span>. Em um mapa de escala <span class=""note-math""><annotation encoding=""application/x-tex"">{1:50.000}</annotation></span>, um rio de <span class=""note-math""><annotation encoding=""application/x-tex"">{2,5}\ {km}</annotation></span>&nbsp;de extensão real será representado por um traço de <span class=""note-math""><annotation encoding=""application/x-tex"">{5}\ {cm}</annotation></span>.</p><p><span class=""note-math""><annotation encoding=""application/x-tex"">\space</annotation></span></p><p>Quais afirmações estão corretas?</p>","<p> Apenas as afirmações 1 e 2.</p><p></p> | <p>Apenas as afirmações 2 e 3.</p> | <p>Apenas a afirmação 2.</p><p></p> | <p>As afirmações 1, 2 e 3.</p>",ADMINISTRAÇÃO,Matemática Financeira e Educação Financeira,Matemática Financeira: Fundamentos da Matemática Financeira,CAMILA LIBANORI BERNARDINO
+199,"<p>O laboratório IFMaker utiliza <span class=""note-math""><annotation encoding=""application/x-tex"">{3}</annotation></span> impressoras <span class=""note-math""><annotation encoding=""application/x-tex"">{3D}</annotation></span> de alta performance para produzir um lote de peças personalizadas em <span class=""note-math""><annotation encoding=""application/x-tex"">{48}</annotation></span> horas. O coordenador do laboratório obteve verba para a compra de mais <span class=""note-math""><annotation encoding=""application/x-tex"">{5}</annotation></span> impressoras idênticas às primeiras. Trabalhando todas juntas, com a mesma capacidade, em quanto tempo esse mesmo lote de peças ficará pronto?</p>",<p>80 horas</p> | <p>128 horas.</p> | <p>18 horas.</p> | <p>28 horas.</p>,ADMINISTRAÇÃO,Matemática Financeira e Educação Financeira,Matemática Financeira: Fundamentos da Matemática Financeira,CAMILA LIBANORI BERNARDINO
+220,"<p> No início do século XX, as inovações tecnológicas em sua maioria estavam direcionadas ao segmento produtivo das grandes indústrias. A grande preocupação dos engenheiros, Taylor, Fayol e administradores como Henry Ford eram:</p>",<p>A redução dos impostos governamentais.</p> | <p>A expansão do comércio internacional.</p><p></p><p></p><p></p> | <p>O desenvolvimento de políticas ambientais.</p> | <p> A eficiência dos processos de fabricação.</p>,ADMINISTRAÇÃO,Fundamentos e Processos Operacionais Administrativos,Visão geral da Administração,Márcio Antônio Martins Santana
+221,"<p>No contexto das transformações no pensamento administrativo ao longo do século XX, a experiência de Hawthorne representou um marco importante ao deslocar o foco dos aspectos puramente técnicos para os fatores humanos nas organizações. Inicialmente, o estudo buscava analisar a influência das condições físicas de trabalho na produtividade, mas seus resultados trouxeram novas interpretações sobre o comportamento dos trabalhadores. </p><p>Assim, é correto afirma que</p>","<p>Comprovou que fatores ambientais, como a iluminação, são os únicos determinantes da produtividade.</p> | <p>Concluiu que a produtividade depende exclusivamente de incentivos financeiros individuais.</p> | <p>Demonstrou que o aumento da tecnologia industrial elimina a influência dos trabalhadores nos resultados.</p> | <p>Evidenciou que o comportamento dos funcionários e a influência do grupo são fatores fundamentais para a produtividade.</p>",ADMINISTRAÇÃO,Fundamentos e Processos Operacionais Administrativos,"O processo Administrativo: temas e conceitos referentes às habilidades praticadas nas atividades administrativas de planejamento, organização, direção e controle",Márcio Antônio Martins Santana
+222,"<p>Para os pioneiros do movimento da administração cientifica ou administração racional do trabalho, Frederick Taylor e seguidores como, Frank e Lillian Gilbreth, Henry Gantt, Hugo Munsterberg, no início do século XX, a principal preocupação era com:</p>","<p>Ausência de métodos de trabalho e treinamento, resultando em desperdício de trabalho humano.</p> | <p>A pouca procura por produtos industrializados.</p> | <p>Elevado custo das matérias-primas utilizadas na produção.</p> | <p>Falta de tecnologias avançadas de produção</p>",ADMINISTRAÇÃO,Fundamentos e Processos Operacionais Administrativos,"O processo Administrativo: temas e conceitos referentes às habilidades praticadas nas atividades administrativas de planejamento, organização, direção e controle",Márcio Antônio Martins Santana
+240,"<p>O desenvolvimento das instituições no interior da sociedade capitalista, desencadeado por transformações tecnológicas no final do século XIX, levou à racionalização material e imaterial dos processos produtivos. Essas instituições foram minuciosamente estudadas por Max Weber (1864-1920), que focou na análise da organização cotidiana da sociedade, na divisão e na coordenação das mais diversas atividades laborais. Essas atividades eram baseadas na divisão racional do trabalho, na exigência de especialização e diferenciação das funções exercidas pelos trabalhadores, e classificadas de acordo com critérios técnicos, mediante a subordinação a uma autoridade hierarquicamente organizada e altamente especializada.</p><p>SANTOS, F. R. Max Weber e a racionalidade burocrática. Revista Espaço Acadêmico, n. 169, jun. 2015 (adaptado)</p><p>Considerando o texto apresentado e as características da organização burocrática, conforme a teoria weberiana, avalie as afirmações a seguir.</p><p>I. A organização burocrática pressupõe a substituição das normas de decisão baseadas nas relações sociais, típicas da mentalidade patrimonialista, por regras e procedimentos que possibilitam a impessoalidade e a objetividade.</p><p>II. A burocracia como decorrência da busca por eficiência é disseminada nas organizações do sistema capitalista.</p><p>III. A teoria burocrática pressupõe a divisão do trabalho, a existência de hierarquia e o uso de registros escritos.</p><p>É correto o que se afirma em:</p>","<p>I e III, apenas. </p> | <p> I, apenas. </p> | <p> I, II e III.</p> | <p> II, apenas. </p>",ADMINISTRAÇÃO,Recursos Humanos,Conceituação e Importância e Objetivos da Administração de Recursos Humanos,Laila Lidiane da Costa Galvão
+241,"<p>O filme Tempos Modernos, dirigido e protagonizado por Charlie Chaplin, apresenta uma crítica contundente às transformações no mundo do trabalho durante a industrialização. Ao retratar o cotidiano de operários submetidos a ritmos intensos, tarefas repetitivas e controle rígido da produção, a obra evidencia características dos modelos produtivos inspirados no taylorismo e no fordismo.</p><p>Nesse contexto, observa-se a ausência de práticas voltadas à valorização do trabalhador, revelando um período anterior ao desenvolvimento das modernas políticas de Recursos Humanos, que hoje priorizam aspectos como qualidade de vida, motivação, saúde mental e desenvolvimento profissional. Assim, o filme permite uma reflexão sobre a evolução das relações de trabalho e a importância de uma gestão mais humanizada nas organizações.</p>","<p>As práticas retratadas no filme refletem um modelo de gestão de pessoas focado na motivação, autonomia e desenvolvimento profissional.</p> | <p>O modelo industrial mostrado no filme prioriza a participação dos trabalhadores nas decisões estratégicas da empresa.</p> | <p>A abordagem mecanicista do trabalho, vista no filme, valoriza o bem-estar psicológico do trabalhador como fator central da produtividade.</p> | <p>O contexto apresentado evidencia a ausência de políticas de Recursos Humanos voltadas à qualidade de vida, resultando em alienação e desgaste do trabalhador.</p>",ADMINISTRAÇÃO,Recursos Humanos,Relações de Trabalho e Aspectos Legais,Laila Lidiane da Costa Galvão
+260,"<p>A produção do conhecimento científico exige rigor metodológico e validação sistemática das informações. Antes da aceitação de uma teoria ou divulgação de resultados, é fundamental a realização de testes em laboratório, a aplicação em grupos de estudo e a verificação dos dados por meio de fontes confiáveis. No processo de construção do conhecimento científico, por que a etapa de experimentação (testes em laboratório e com grupos de estudo) e a seleção de fontes confiáveis são cruciais antes da publicação de um texto acadêmico?</p>","<p>valorizar opiniões individuais e experiências pessoais como base principal para a construção do conhecimento.</p> | <p>Para garantir que o autor seja o único a deter aquele conhecimento.</p> | <p>Apenas para cumprir formalidades burocráticas exigidas pelas universidades.</p> | <p>Para garantir que os resultados sejam replicáveis, éticos e baseados em evidências sólidas, evitando a propagação de desinformação.</p>",ADMINISTRAÇÃO,Introdução à Metodologia Científica,Metodologia Científica. Pesquisa Científica,LARA LUIZA SILVA CONFESSOR
+261,"<p>Ao longo da evolução do pensamento administrativo, diferentes teorias surgiram como resposta às transformações econômicas e sociais, especialmente a partir da Revolução Industrial. Cada abordagem trouxe contribuições específicas, ampliando progressivamente o foco da administração: da eficiência das tarefas à compreensão das organizações como sistemas complexos inseridos em ambientes dinâmicos.</p><p>Considere a seguinte situação hipotética:</p><p>Uma empresa do setor de logística enfrenta queda de produtividade, alta rotatividade de funcionários e dificuldades de adaptação às mudanças tecnológicas do mercado. </p><p>A diretoria decide contratar um especialista para propor soluções. Após diagnóstico, ele sugere:</p><ul><li><p>Reorganizar os processos com base em análise de tarefas e tempos;</p></li><li><p>Fortalecer a comunicação interna e o clima organizacional;</p></li><li><p>Revisar normas e níveis hierárquicos para maior clareza;</p></li><li><p>Adaptar as práticas de gestão conforme as mudanças do ambiente externo e da tecnologia.</p></li></ul><p>A proposta apresentada demonstra uma abordagem que:</p><p></p>","<p>Privilegia exclusivamente os princípios da Administração Científica ao enfatizar a padronização dos processos, a divisão do trabalho e o controle rigoroso das atividades, desconsiderando fatores humanos e ambientais como elementos relevantes para a eficiência organizacional.</p><p></p> | <p>Fundamenta-se unicamente na Teoria Clássica ao priorizar as funções administrativas e a estrutura organizacional, assumindo que a aplicação universal desses princípios é suficiente para resolver problemas contemporâneos independentemente do contexto.</p><p></p> | <p>Integra diferentes correntes do pensamento administrativo ao combinar elementos da Administração Científica, das Relações Humanas, da Burocracia e da Teoria Contingencial, reconhecendo que a complexidade organizacional exige soluções múltiplas e adaptáveis às circunstâncias.</p><p></p> | <p>Baseia-se predominantemente na Teoria das Relações Humanas ao valorizar aspectos motivacionais e sociais dos trabalhadores, rejeitando a necessidade de estrutura formal, normas organizacionais e adaptação estratégica ao ambiente externo.</p><p></p><p></p>",ADMINISTRAÇÃO,Recursos Humanos,Conceituação e Importância e Objetivos da Administração de Recursos Humanos,Laila Lidiane da Costa Galvão
+265,"<p><strong>TEXTO I</strong> O modelo de sistema de produção pode ser visualizado como um conjunto de componentes que interagem para transformar recursos em bens ou serviços. Esse sistema é composto por três elementos fundamentais: as entradas (<em>inputs</em>), o processo de transformação e as saídas (<em>outputs</em>). O sucesso de uma organização depende da harmonia entre esses elementos e da capacidade de ajustar o processo com base no <em>feedback</em> (retroalimentação) do mercado.</p><p><strong>TEXTO II</strong> Uma fábrica de calçados esportivos decidiu investir em uma nova linha de produção automatizada. Com isso, passou a utilizar couro sintético de alta resistência e adesivos ecológicos (entradas), que são moldados e montados por braços robóticos (transformação) para gerar o produto final que chega às lojas (saídas). Após os primeiros meses, a empresa percebeu, através de reclamações de clientes, que o solado estava descolando precocemente.</p><p>Com base na análise dos textos e na Teoria Geral dos Sistemas aplicada à produção, a ação estratégica necessária para corrigir o problema identificado no Texto II deve ser:</p>","<p>Substituir integralmente o couro sintético das entradas (<em>inputs</em>) por couro natural, independentemente do custo, para garantir que o processo transformador seja simplificado.</p> | <p>Eliminar a etapa de retroalimentação (<em>feedback</em>), focando apenas na redução do tempo de produção para acelerar a entrega dos produtos acabados.</p> | <p>Alterar o processo de transformação, ajustando a calibração dos robôs ou revisando a compatibilidade dos adesivos ecológicos com o couro sintético.</p> | <p>Aumentar o volume das saídas (<em>outputs</em>), visando compensar a perda financeira gerada pelas trocas de produtos defeituosos nas lojas.</p>",ADMINISTRAÇÃO,"Produção, Estoque e Logística",Sistemas de produção,Bianca Soares Oliveira Gon‡alves
+4,teste,,ATUALIDADES,Atualidades e Conhecimentos Gerais,Atualidades,ALEXSSANDER JOSÉ DE OLIVEIRA DE CASTRO
+94,"<p>A ansiedade é uma reação natural de alerta a perigos ou estresse, mas torna-se um transtorno quando é excessiva, persistente e disfuncional, atrapalhando a rotina. Caracteriza-se por preocupação exagerada, angústia, sintomas físicos (taquicardia, falta de ar) e nervosismo. O tratamento envolve psicoterapia e, às vezes, medicamentos.</p><p><br></p><p><img src=""http://pluri.iftm.edu.br/api/controle-de-arquivos/arquivos/brunacardoso@iftm.edu.br/-1650987327-2026-03-19-image.png"" style=""width: 298px; height: 198.667px;""><br></p>",Ansiedade social | Transtorno de ansiedade | Ansiedade patológica | Ansiedade movimento de vida,ATUALIDADES,Atualidades e Conhecimentos Gerais,Atualidades,Bruna Cardoso Silva
+95,"<div>Quase 40% dos casos de câncer poderiam ser evitados com mudanças em fatores de risco modificáveis. A estimativa aparece em análises epidemiológicas amplas publicadas na revista científica CA: A Cancer Journal for Clinicians, uma das publicações médicas mais influentes na área de oncologia.&nbsp;<span style=""font-size: 1rem;"">Os estudos indicam que hábitos como fumar, consumir álcool em excesso, manter alimentação inadequada ou ter obesidade estão entre os principais fatores que aumentam a probabilidade de desenvolver tumores. Ao mesmo tempo, intervenções de saúde pública —como campanhas antitabagismo, vacinação e programas de rastreamento— já evitaram milhões de mortes nas últimas décadas.&nbsp;</span><span style=""font-size: 1rem;"">Dados do National Cancer Institute mostram que, apenas entre 1975 e 2020, quase 6 milhões de mortes por câncer foram evitadas graças à prevenção, ao diagnóstico precoce e aos avanços no tratamento. De acordo com o texto, podemos afirmar, exceto:</span></div><div><br></div>","De acordo com a National Cancer Institute, entre 1975 e 2020, quase 6 milhões de mortes por câncer foram evitadas graças aos avanços no tratamento.  | <p>Hábitos saudáveis podem evitar cerca de 40% dos casos.&nbsp;</p> | Fumar, consumir álcool em excesso, manter alimentação inadequada ou ter obesidade estão entre os principais fatores que aumentam a probabilidade de desenvolver tumores. | As campanhas de antitabagismo, vacinação e programas de rastreamento não são eficazes para evitar mortes provenientes de câncer.",ATUALIDADES,Atualidades e Conhecimentos Gerais,Atualidades,Fernanda Faustino Nogueira Nunes
+177,"<p>Um homem de 56 anos, com falência hepática, foi conectado cirurgicamente a um fígado de porco geneticamente modificado enquanto aguardava o transplante de um órgão humano em um procedimento inédito em um paciente vivo. As informações são da revista Nature.</p><p></p><p>A cirurgia foi feita em janeiro no Hospital Xijing, da Universidade Médica da Força Aérea, em Xi'an, na China. O órgão do animal ficou fora do corpo e foi acoplado a um equipamento que desviou o sangue do paciente para ser filtrado pelo fígado suíno por alguns dias.</p><p></p><p>O desenvolvimento da técnica de xenotransplante (transplante entre espécies diferentes) tem como principal objetivo:</p><p></p>","<p>Oferecer uma alternativa científica para reduzir a escassez de órgãos humanos e diminuir as filas de transplante.</p> | <p>Substituir o uso de medicamentos em pacientes com doenças crônicas, como a hepatite B.</p><p></p> | <p>Criar animais de estimação que possuam características genéticas humanas para facilitar a convivência.</p><p></p><p></p> | <p>Permitir que qualquer animal doméstico possa ser um doador de órgãos imediato para seus donos em casos de emergência.</p>",ATUALIDADES,Atualidades e Conhecimentos Gerais,Atualidades,Vinícius Felipe Oliveira
+178,"<p>A precificação dos combustíveis no Brasil é um tema recorrente no debate público, envolvendo decisões da Petrobras, variações do mercado internacional e a carga tributária. Recentemente, a estratégia de preços da estatal passou por mudanças, buscando reduzir a volatilidade para o consumidor final, embora o preço na bomba continue sofrendo alterações frequentes.</p><p>Sobre a composição do preço da gasolina e do diesel no Brasil, assinale a alternativa que descreve corretamente um fator que impede que uma redução de preços anunciada pela Petrobras chegue integralmente e de forma imediata ao consumidor:</p>","<p>A autossuficiência brasileira em refino, que faz com que o país não precise mais acompanhar o valor do dólar ou do barril de petróleo para definir seus custos internos.</p> | <p>A liberdade de mercado dos postos e a complexa cadeia de custos, que inclui a mistura obrigatória de biocombustíveis (etanol/biodiesel), custos de logística e margens de lucro dos distribuidores.</p> | <p>A cobrança do ICMS como um percentual variável sobre o lucro das refinarias, o que anula automaticamente qualquer tentativa de redução de custos operacionais da Petrobras.</p> | <p>A existência de uma tabela fixa de preços estabelecida pelo Governo Federal, que proíbe os postos de combustíveis de alterarem seus valores mais de uma vez por mês.</p><p></p><p></p>",ATUALIDADES,Atualidades e Conhecimentos Gerais,Atualidades,Vinícius Felipe Oliveira
+180,"<p></p><p><img src=""http://pluri.iftm.edu.br/api/controle-de-arquivos/arquivos/vinicius@iftm.edu.br/-1998533777-2026-03-27-EUA-imperialismo.png"" style=""width: 322px; height: 290px;""></p><p>A charge de Orlando, ao apresentar a caricatura de Donald Trump conduzindo um sorteio de ""países"", trata da escalada de tensões com o Irã, da recente invasão da Venezuela e das ameaças do presidente estadunidense a outros estados.</p><p>Considerando o atual contexto geopolítico mundial e seus conhecimentos sobre o tema, é possível constatar que a política externa dos Estados Unidos está fundamentada:</p>","<p>Em um processo de tomada de decisão percebido como arbitrário e imprevisível, o que gera críticas internacionais sobre a condução unilateral de temas geopolíticos sensíveis.</p> | <p>Na priorização absoluta da autossuficiência energética, que torna o país indiferente às flutuações do preço do petróleo causadas por conflitos externos.</p> | <p>Na estratégia de consulta prévia às organizações multilaterais, como a ONU, garantindo legitimidade e consenso para todas as intervenções militares.</p> | <p>No consenso institucional interno absoluto, o que impede qualquer resistência política ou técnica dentro do próprio governo dos EUA diante de decisões presidenciais.</p>",ATUALIDADES,Atualidades e Conhecimentos Gerais,Atualidades,Vinícius Felipe Oliveira
+182,,,ATUALIDADES,Atualidades e Conhecimentos Gerais,Atualidades,Vinícius Felipe Oliveira
+218,"<p>O Estatuto Digital da Criança e do Adolescente (Lei nº 15.211/25) estabelece que a proteção de menores no ambiente virtual não é uma atribuição isolada, mas uma responsabilidade compartilhada entre Família, Sociedade, Estado e as Plataformas Digitais. Entre as inovações da lei, destaca-se o conceito de ""Segurança por Padrão"" (Privacy by Design), que obriga as empresas a desenvolverem produtos cuja arquitetura nativa já priorize a proteção de dados e a prevenção contra violências. Essa mudança de paradigma visa minimizar riscos estruturais aos quais crianças e adolescentes são expostos diariamente em redes sociais e jogos eletrônicos.</p><p></p><p>Considerando as diretrizes do ECA Digital para a regulação do mercado tecnológico no Brasil, a principal mudança na relação entre usuários e plataformas consiste em:</p>","<p>Substituir o papel educativo dos pais por algoritmos de inteligência artificial monitorados diretamente pelo Ministério da Justiça.</p> | <p>Proibir o desenvolvimento de qualquer sistema de supervisão parental que envolva custos operacionais, independentemente da complexidade da ferramenta.</p> | <p>Condicionar a validade jurídica do acesso de menores à internet à anuência prévia de órgãos de proteção de dados para cada site visitado.</p> | <p>Superar o modelo de autodeclaração de idade em serviços restritos, exigindo mecanismos de aferição técnica que garantam a eficácia das proibições legais.</p>",ATUALIDADES,Atualidades e Conhecimentos Gerais,Atualidades,Bruna Cardoso Silva
+284,<p>oiamopcsamposcmapocmsaiopcm ocspianmdpcioasm[ciosan[c ipsacmiosancouiás ioscancoisanc </p>,  |   |   |  ,ATUALIDADES,Atualidades e Conhecimentos Gerais,Atualidades,administrador
+10,"<p class=""MsoNormal"" align=""center"" style=""margin-bottom: 0cm; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; vertical-align: baseline;"">Como
+césio-137 em Goiânia pôs Brasil no mapa de piores acidentes radioativos do
+mundo</p><p class=""MsoNormal"" align=""center"" style=""text-align: left; margin-bottom: 0cm; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; vertical-align: baseline;""><span lang=""EN-US"" style=""font-size: 1rem; border: 1pt none windowtext; padding: 0cm;"">Thomas Pappon&nbsp;</span><span lang=""EN-US"" style=""font-size: 1rem; border: 1pt none windowtext; padding: 0cm;"">Witness, BBC</span></p><p class=""MsoNormal"" style=""margin-bottom: 0cm; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; vertical-align: baseline;""><span style=""font-size: 1rem;"">14 outubro 2018</span><span style=""font-size: 1rem;"">&nbsp;</span></p><p class=""MsoNormal"" style=""margin-bottom: 0cm; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; vertical-align: baseline;""><img src=""http://pluri.iftm.edu.br/api/controle-de-arquivos/arquivos/leandromachado@iftm.edu.br/458013422-2026-03-18-image.png"" style=""font-size: 1rem; width: 319.06px; height: 179.047px;""></p><p class=""MsoNormal"" style=""margin-bottom: 0cm; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; vertical-align: baseline;""><span style=""font-size: 1rem; border: 1pt none windowtext; padding: 0cm;"">No acampamento montado em um campo de futebol, mais
+de 110 mil&nbsp;</span><span style=""font-size: 1rem;"">pessoas foram examinadas para detectar quem estava
+contaminado</span></p>
+
+<p class=""MsoNormal"" style=""margin: 6pt 0cm; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; vertical-align: baseline;""><span style=""font-size: 1rem;"">Em setembro de 1987, dois catadores
+de lixo na cidade de Goiânia entraram em uma clínica abandonada, encontraram
+uma máquina ali dentro e a desmontaram.</span></p><p class=""MsoNormal"" style=""margin: 6pt 0cm; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; vertical-align: baseline;""><span style=""font-size: 1rem;"">Mal sabiam eles que causariam o que
+já foi considerado o pior desastre nuclear do mundo desde Chernobyl, em 1986, e
+o maior acidente radioativo da história fora de uma instalação nuclear.</span><span style=""font-size: 1rem;""><br></span></p><p class=""MsoNormal"" style=""margin: 6pt 0cm; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; vertical-align: baseline;""><span style=""font-size: 1rem;"">Os dois homens, Wagner Pereira e
+Roberto Alves, retiraram a parte superior da máquina - que era uma unidade de
+radioterapia usada para tratamentos contra o câncer - e a levaram para casa em
+um carrinho de mão.</span><span style=""font-size: 1rem;""><br></span></p><p class=""MsoNormal"" style=""margin: 6pt 0cm; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; vertical-align: baseline;""><span style=""font-size: 1rem;"">Eles usaram chaves de fenda para
+abrir a pesada caixa de chumbo.</span><span style=""font-size: 1rem;""><br></span></p><p class=""MsoNormal"" style=""margin: 6pt 0cm; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; vertical-align: baseline;""><span style=""font-size: 1rem;"">Dentro, havia um cilindro que
+continha 19 gramas de césio-137, uma substância altamente radioativa.</span></p><p class=""MsoNormal"" style=""margin: 6pt 0cm; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; vertical-align: baseline;""><span style=""text-align: justify;""><br></span></p><p class=""MsoNormal"" style=""margin: 6pt 0cm; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; vertical-align: baseline;""><span style=""text-align: justify;"">Sabe-se que o&nbsp;</span><span><span class=""note-math"" style=""display: block; min-height: 2.5rem; padding: 0.75rem 1rem; margin-top: 0.75rem; background: rgb(249, 250, 251); border: 1px solid rgb(229, 231, 235); border-radius: 6px; text-align: center; font-size: 1.1rem;""><span class=""katex""><span class=""katex-mathml""><math><semantics><mrow><msubsup><mrow></mrow><mrow><mn>5</mn><mn>5</mn></mrow><mrow><mn>1</mn><mn>3</mn><mn>7</mn></mrow></msubsup><mtext>Cs</mtext></mrow><annotation encoding=""application/x-tex"">^{137}_{55}\text{Cs} </annotation></semantics></math></span><span class=""katex-html"" aria-hidden=""true""><span class=""strut"" style=""height: 0.814108em;""></span><span class=""strut bottom"" style=""height: 1.06222em; vertical-align: -0.248108em;""></span><span class=""base""><span class=""mord""><span class=""""></span><span class=""msupsub""><span class=""vlist-t vlist-t2""><span class=""vlist-r""><span class=""vlist"" style=""height: 0.814108em;""><span class="""" style=""top: -2.45189em; margin-right: 0.05em;""><span class=""pstrut"" style=""height: 2.7em;""></span><span class=""sizing reset-size6 size3 mtight""><span class=""mord mtight""><span class=""mord mtight"">5</span><span class=""mord mtight"">5</span></span></span></span><span class="""" style=""top: -3.063em; margin-right: 0.05em;""><span class=""pstrut"" style=""height: 2.7em;""></span><span class=""sizing reset-size6 size3 mtight""><span class=""mord mtight""><span class=""mord mtight"">1</span><span class=""mord mtight"">3</span><span class=""mord mtight"">7</span></span></span></span></span><span class=""vlist-s"">​</span></span><span class=""vlist-r""><span class=""vlist"" style=""height: 0.248108em;""></span></span></span></span></span><span class=""mord text""><span class=""mord"">Cs</span></span></span></span></span><span class=""note-latex"" style=""display: none;""></span></span></span>&nbsp;<span style=""text-align: justify; font-size: 1rem;"">&nbsp;sofre um processo de decaimento, em que são emitidas radiações beta&nbsp;</span><span style=""text-align: justify; font-size: 1rem;"">&nbsp;e gama&nbsp;</span><span style=""text-align: justify; font-size: 1rem;"">&nbsp;de alta energia e muito perigosa. </span></p><p class=""MsoNormal"" style=""margin: 6pt 0cm; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; vertical-align: baseline;""><span style=""font-size: 1rem; text-align: justify;"">O grande perigo oferecido pela radiação
+gama ocorre pelo fato:</span></p>","<p class=""MsoNormal"" style=""margin-bottom:0cm;text-align:justify;line-height:
+normal""><span style=""font-family:&quot;Arial&quot;,sans-serif"">A radiação gama é formada
+por dois prótons e dois nêutrons e tem poder de penetração de 2 a 8 cm no ar.<o:p></o:p></span></p>  | <p class=""MsoNormal"" style=""margin-bottom:0cm;text-align:justify;line-height:
+normal""><span style=""font-family:&quot;Arial&quot;,sans-serif"">Por possuírem carga
+elétrica negativa, as radiações gama sofrem atração por campo eletrizado
+positivamente.<o:p></o:p></span></p>  | <p class=""MsoNormal"" style=""margin-bottom:0cm;text-align:justify;line-height:
+normal""><span style=""font-family:&quot;Arial&quot;,sans-serif"">A radiação gama é formada
+por elétrons atirados, em altíssima velocidade, para fora de um núcleo
+instável.<o:p></o:p></span></p> ",CIÊNCIAS DA NATUREZA,Química,Radioatividade,Leandro Batista Machado
+22,"<p style="""">Em
+uma aula de Ciências, um professor apresentou aos alunos alguns exemplos para
+discutir os conceitos de matéria,
+corpo, objeto e sistema. Ele mostrou um pedaço de ferro, depois
+uma chave feita desse
+ferro, e por fim colocou a chave dentro de um copo com água, pedindo
+que os alunos analisassem o conjunto.<o:p></o:p></p>
+
+<p>Considerando
+as definições desses conceitos, assinale a alternativa correta.<font face=""Arial, sans-serif""><span style=""font-size: 11pt;""><o:p></o:p></span></font></p>","<p>A matéria é
+definida como qualquer corpo que possua função tecnológica.<font face=""Arial, sans-serif""><span style=""font-size: 11pt;""><o:p></o:p></span></font></p>  | <span style=""line-height: 115%;"">O sistema corresponde apenas a substâncias puras
+presentes em um experimento.<br>
+<!--[endif]--></span> ",CIÊNCIAS DA NATUREZA,Química,A matéria e suas transformações,Leandro Batista Machado
+52,"<p><span style=""font-family:&quot;Arial&quot;,sans-serif"">No cotidiano, observamos
+diversas transformações na matéria. Algumas dessas transformações são
+classificadas como <strong><span style=""font-family:&quot;Arial&quot;,sans-serif"">fenômenos
+físicos</span></strong>, enquanto outras são <strong><span style=""font-family:
+&quot;Arial&quot;,sans-serif"">fenômenos químicos</span></strong>. A principal diferença
+entre eles é que, nos fenômenos químicos, ocorre a formação de novas
+substâncias, enquanto nos físicos não há alteração na composição da matéria.<o:p></o:p></span></p>
+
+<p><span style=""font-family:&quot;Arial&quot;,sans-serif"">Assinale a alternativa que
+apresenta <strong><span style=""font-family:&quot;Arial&quot;,sans-serif"">apenas fenômenos químicos</span></strong>.<o:p></o:p></span></p>","<p><font face=""Arial, sans-serif"">Derretimento do gelo e evaporação da água.</font></p> | <span style=""line-height: 115%;"">Queima de papel e enferrujamento do ferro.
+<!--[endif]--></span>  | <span style=""line-height: 115%;"">Dissolução de açúcar no café e quebra de um copo.
+<!--[endif]--></span>  | <p><font face=""Arial, sans-serif"">Congelamento da água e amassamento de uma lata.</font></p> ",CIÊNCIAS DA NATUREZA,Química,A matéria e suas transformações,Leandro Batista Machado
+54,"<!--[if gte mso 9]><xml>
+ <o:OfficeDocumentSettings>
+  <o:AllowPNG/>
+ </o:OfficeDocumentSettings>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:View>Normal</w:View>
+  <w:Zoom>0</w:Zoom>
+  <w:TrackMoves/>
+  <w:TrackFormatting/>
+  <w:HyphenationZone>21</w:HyphenationZone>
+  <w:PunctuationKerning/>
+  <w:ValidateAgainstSchemas/>
+  <w:SaveIfXMLInvalid>false</w:SaveIfXMLInvalid>
+  <w:IgnoreMixedContent>false</w:IgnoreMixedContent>
+  <w:AlwaysShowPlaceholderText>false</w:AlwaysShowPlaceholderText>
+  <w:DoNotPromoteQF/>
+  <w:LidThemeOther>PT-BR</w:LidThemeOther>
+  <w:LidThemeAsian>X-NONE</w:LidThemeAsian>
+  <w:LidThemeComplexScript>X-NONE</w:LidThemeComplexScript>
+  <w:Compatibility>
+   <w:BreakWrappedTables/>
+   <w:SnapToGridInCell/>
+   <w:WrapTextWithPunct/>
+   <w:UseAsianBreakRules/>
+   <w:DontGrowAutofit/>
+   <w:SplitPgBreakAndParaMark/>
+   <w:EnableOpenTypeKerning/>
+   <w:DontFlipMirrorIndents/>
+   <w:OverrideTableStyleHps/>
+  </w:Compatibility>
+  <m:mathPr>
+   <m:mathFont m:val=""Cambria Math""/>
+   <m:brkBin m:val=""before""/>
+   <m:brkBinSub m:val=""&#45;-""/>
+   <m:smallFrac m:val=""off""/>
+   <m:dispDef/>
+   <m:lMargin m:val=""0""/>
+   <m:rMargin m:val=""0""/>
+   <m:defJc m:val=""centerGroup""/>
+   <m:wrapIndent m:val=""1440""/>
+   <m:intLim m:val=""subSup""/>
+   <m:naryLim m:val=""undOvr""/>
+  </m:mathPr></w:WordDocument>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:LatentStyles DefLockedState=""false"" DefUnhideWhenUsed=""false""
+  DefSemiHidden=""false"" DefQFormat=""false"" DefPriority=""99""
+  LatentStyleCount=""376"">
+  <w:LsdException Locked=""false"" Priority=""0"" QFormat=""true"" Name=""Normal""/>
+  <w:LsdException Locked=""false"" Priority=""9"" QFormat=""true"" Name=""heading 1""/>
+  <w:LsdException Locked=""false"" Priority=""9"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" QFormat=""true"" Name=""heading 2""/>
+  <w:LsdException Locked=""false"" Priority=""9"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" QFormat=""true"" Name=""heading 3""/>
+  <w:LsdException Locked=""false"" Priority=""9"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" QFormat=""true"" Name=""heading 4""/>
+  <w:LsdException Locked=""false"" Priority=""9"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" QFormat=""true"" Name=""heading 5""/>
+  <w:LsdException Locked=""false"" Priority=""9"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" QFormat=""true"" Name=""heading 6""/>
+  <w:LsdException Locked=""false"" Priority=""9"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" QFormat=""true"" Name=""heading 7""/>
+  <w:LsdException Locked=""false"" Priority=""9"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" QFormat=""true"" Name=""heading 8""/>
+  <w:LsdException Locked=""false"" Priority=""9"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" QFormat=""true"" Name=""heading 9""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""index 1""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""index 2""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""index 3""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""index 4""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""index 5""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""index 6""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""index 7""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""index 8""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""index 9""/>
+  <w:LsdException Locked=""false"" Priority=""39"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" Name=""toc 1""/>
+  <w:LsdException Locked=""false"" Priority=""39"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" Name=""toc 2""/>
+  <w:LsdException Locked=""false"" Priority=""39"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" Name=""toc 3""/>
+  <w:LsdException Locked=""false"" Priority=""39"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" Name=""toc 4""/>
+  <w:LsdException Locked=""false"" Priority=""39"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" Name=""toc 5""/>
+  <w:LsdException Locked=""false"" Priority=""39"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" Name=""toc 6""/>
+  <w:LsdException Locked=""false"" Priority=""39"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" Name=""toc 7""/>
+  <w:LsdException Locked=""false"" Priority=""39"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" Name=""toc 8""/>
+  <w:LsdException Locked=""false"" Priority=""39"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" Name=""toc 9""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Normal Indent""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""footnote text""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""annotation text""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""header""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""footer""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""index heading""/>
+  <w:LsdException Locked=""false"" Priority=""35"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" QFormat=""true"" Name=""caption""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""table of figures""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""envelope address""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""envelope return""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""footnote reference""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""annotation reference""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""line number""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""page number""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""endnote reference""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""endnote text""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""table of authorities""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""macro""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""toa heading""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""List""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""List Bullet""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""List Number""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""List 2""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""List 3""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""List 4""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""List 5""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""List Bullet 2""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""List Bullet 3""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""List Bullet 4""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""List Bullet 5""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""List Number 2""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""List Number 3""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""List Number 4""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""List Number 5""/>
+  <w:LsdException Locked=""false"" Priority=""10"" QFormat=""true"" Name=""Title""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Closing""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Signature""/>
+  <w:LsdException Locked=""false"" Priority=""1"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" Name=""Default Paragraph Font""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Body Text""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Body Text Indent""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""List Continue""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""List Continue 2""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""List Continue 3""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""List Continue 4""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""List Continue 5""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Message Header""/>
+  <w:LsdException Locked=""false"" Priority=""11"" QFormat=""true"" Name=""Subtitle""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Salutation""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Date""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Body Text First Indent""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Body Text First Indent 2""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Note Heading""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Body Text 2""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Body Text 3""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Body Text Indent 2""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Body Text Indent 3""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Block Text""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Hyperlink""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""FollowedHyperlink""/>
+  <w:LsdException Locked=""false"" Priority=""22"" QFormat=""true"" Name=""Strong""/>
+  <w:LsdException Locked=""false"" Priority=""20"" QFormat=""true"" Name=""Emphasis""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Document Map""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Plain Text""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""E-mail Signature""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""HTML Top of Form""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""HTML Bottom of Form""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Normal (Web)""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""HTML Acronym""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""HTML Address""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""HTML Cite""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""HTML Code""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""HTML Definition""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""HTML Keyboard""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""HTML Preformatted""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""HTML Sample""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""HTML Typewriter""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""HTML Variable""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Normal Table""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""annotation subject""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""No List""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Outline List 1""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Outline List 2""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Outline List 3""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Simple 1""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Simple 2""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Simple 3""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Classic 1""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Classic 2""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Classic 3""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Classic 4""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Colorful 1""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Colorful 2""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Colorful 3""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Columns 1""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Columns 2""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Columns 3""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Columns 4""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Columns 5""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Grid 1""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Grid 2""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Grid 3""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Grid 4""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Grid 5""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Grid 6""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Grid 7""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Grid 8""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table List 1""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table List 2""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table List 3""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table List 4""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table List 5""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table List 6""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table List 7""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table List 8""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table 3D effects 1""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table 3D effects 2""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table 3D effects 3""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Contemporary""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Elegant""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Professional""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Subtle 1""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Subtle 2""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Web 1""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Web 2""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Web 3""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Balloon Text""/>
+  <w:LsdException Locked=""false"" Priority=""39"" Name=""Table Grid""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Table Theme""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" Name=""Placeholder Text""/>
+  <w:LsdException Locked=""false"" Priority=""1"" QFormat=""true"" Name=""No Spacing""/>
+  <w:LsdException Locked=""false"" Priority=""60"" Name=""Light Shading""/>
+  <w:LsdException Locked=""false"" Priority=""61"" Name=""Light List""/>
+  <w:LsdException Locked=""false"" Priority=""62"" Name=""Light Grid""/>
+  <w:LsdException Locked=""false"" Priority=""63"" Name=""Medium Shading 1""/>
+  <w:LsdException Locked=""false"" Priority=""64"" Name=""Medium Shading 2""/>
+  <w:LsdException Locked=""false"" Priority=""65"" Name=""Medium List 1""/>
+  <w:LsdException Locked=""false"" Priority=""66"" Name=""Medium List 2""/>
+  <w:LsdException Locked=""false"" Priority=""67"" Name=""Medium Grid 1""/>
+  <w:LsdException Locked=""false"" Priority=""68"" Name=""Medium Grid 2""/>
+  <w:LsdException Locked=""false"" Priority=""69"" Name=""Medium Grid 3""/>
+  <w:LsdException Locked=""false"" Priority=""70"" Name=""Dark List""/>
+  <w:LsdException Locked=""false"" Priority=""71"" Name=""Colorful Shading""/>
+  <w:LsdException Locked=""false"" Priority=""72"" Name=""Colorful List""/>
+  <w:LsdException Locked=""false"" Priority=""73"" Name=""Colorful Grid""/>
+  <w:LsdException Locked=""false"" Priority=""60"" Name=""Light Shading Accent 1""/>
+  <w:LsdException Locked=""false"" Priority=""61"" Name=""Light List Accent 1""/>
+  <w:LsdException Locked=""false"" Priority=""62"" Name=""Light Grid Accent 1""/>
+  <w:LsdException Locked=""false"" Priority=""63"" Name=""Medium Shading 1 Accent 1""/>
+  <w:LsdException Locked=""false"" Priority=""64"" Name=""Medium Shading 2 Accent 1""/>
+  <w:LsdException Locked=""false"" Priority=""65"" Name=""Medium List 1 Accent 1""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" Name=""Revision""/>
+  <w:LsdException Locked=""false"" Priority=""34"" QFormat=""true""
+   Name=""List Paragraph""/>
+  <w:LsdException Locked=""false"" Priority=""29"" QFormat=""true"" Name=""Quote""/>
+  <w:LsdException Locked=""false"" Priority=""30"" QFormat=""true""
+   Name=""Intense Quote""/>
+  <w:LsdException Locked=""false"" Priority=""66"" Name=""Medium List 2 Accent 1""/>
+  <w:LsdException Locked=""false"" Priority=""67"" Name=""Medium Grid 1 Accent 1""/>
+  <w:LsdException Locked=""false"" Priority=""68"" Name=""Medium Grid 2 Accent 1""/>
+  <w:LsdException Locked=""false"" Priority=""69"" Name=""Medium Grid 3 Accent 1""/>
+  <w:LsdException Locked=""false"" Priority=""70"" Name=""Dark List Accent 1""/>
+  <w:LsdException Locked=""false"" Priority=""71"" Name=""Colorful Shading Accent 1""/>
+  <w:LsdException Locked=""false"" Priority=""72"" Name=""Colorful List Accent 1""/>
+  <w:LsdException Locked=""false"" Priority=""73"" Name=""Colorful Grid Accent 1""/>
+  <w:LsdException Locked=""false"" Priority=""60"" Name=""Light Shading Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""61"" Name=""Light List Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""62"" Name=""Light Grid Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""63"" Name=""Medium Shading 1 Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""64"" Name=""Medium Shading 2 Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""65"" Name=""Medium List 1 Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""66"" Name=""Medium List 2 Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""67"" Name=""Medium Grid 1 Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""68"" Name=""Medium Grid 2 Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""69"" Name=""Medium Grid 3 Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""70"" Name=""Dark List Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""71"" Name=""Colorful Shading Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""72"" Name=""Colorful List Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""73"" Name=""Colorful Grid Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""60"" Name=""Light Shading Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""61"" Name=""Light List Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""62"" Name=""Light Grid Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""63"" Name=""Medium Shading 1 Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""64"" Name=""Medium Shading 2 Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""65"" Name=""Medium List 1 Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""66"" Name=""Medium List 2 Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""67"" Name=""Medium Grid 1 Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""68"" Name=""Medium Grid 2 Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""69"" Name=""Medium Grid 3 Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""70"" Name=""Dark List Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""71"" Name=""Colorful Shading Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""72"" Name=""Colorful List Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""73"" Name=""Colorful Grid Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""60"" Name=""Light Shading Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""61"" Name=""Light List Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""62"" Name=""Light Grid Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""63"" Name=""Medium Shading 1 Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""64"" Name=""Medium Shading 2 Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""65"" Name=""Medium List 1 Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""66"" Name=""Medium List 2 Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""67"" Name=""Medium Grid 1 Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""68"" Name=""Medium Grid 2 Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""69"" Name=""Medium Grid 3 Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""70"" Name=""Dark List Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""71"" Name=""Colorful Shading Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""72"" Name=""Colorful List Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""73"" Name=""Colorful Grid Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""60"" Name=""Light Shading Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""61"" Name=""Light List Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""62"" Name=""Light Grid Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""63"" Name=""Medium Shading 1 Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""64"" Name=""Medium Shading 2 Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""65"" Name=""Medium List 1 Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""66"" Name=""Medium List 2 Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""67"" Name=""Medium Grid 1 Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""68"" Name=""Medium Grid 2 Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""69"" Name=""Medium Grid 3 Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""70"" Name=""Dark List Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""71"" Name=""Colorful Shading Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""72"" Name=""Colorful List Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""73"" Name=""Colorful Grid Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""60"" Name=""Light Shading Accent 6""/>
+  <w:LsdException Locked=""false"" Priority=""61"" Name=""Light List Accent 6""/>
+  <w:LsdException Locked=""false"" Priority=""62"" Name=""Light Grid Accent 6""/>
+  <w:LsdException Locked=""false"" Priority=""63"" Name=""Medium Shading 1 Accent 6""/>
+  <w:LsdException Locked=""false"" Priority=""64"" Name=""Medium Shading 2 Accent 6""/>
+  <w:LsdException Locked=""false"" Priority=""65"" Name=""Medium List 1 Accent 6""/>
+  <w:LsdException Locked=""false"" Priority=""66"" Name=""Medium List 2 Accent 6""/>
+  <w:LsdException Locked=""false"" Priority=""67"" Name=""Medium Grid 1 Accent 6""/>
+  <w:LsdException Locked=""false"" Priority=""68"" Name=""Medium Grid 2 Accent 6""/>
+  <w:LsdException Locked=""false"" Priority=""69"" Name=""Medium Grid 3 Accent 6""/>
+  <w:LsdException Locked=""false"" Priority=""70"" Name=""Dark List Accent 6""/>
+  <w:LsdException Locked=""false"" Priority=""71"" Name=""Colorful Shading Accent 6""/>
+  <w:LsdException Locked=""false"" Priority=""72"" Name=""Colorful List Accent 6""/>
+  <w:LsdException Locked=""false"" Priority=""73"" Name=""Colorful Grid Accent 6""/>
+  <w:LsdException Locked=""false"" Priority=""19"" QFormat=""true""
+   Name=""Subtle Emphasis""/>
+  <w:LsdException Locked=""false"" Priority=""21"" QFormat=""true""
+   Name=""Intense Emphasis""/>
+  <w:LsdException Locked=""false"" Priority=""31"" QFormat=""true""
+   Name=""Subtle Reference""/>
+  <w:LsdException Locked=""false"" Priority=""32"" QFormat=""true""
+   Name=""Intense Reference""/>
+  <w:LsdException Locked=""false"" Priority=""33"" QFormat=""true"" Name=""Book Title""/>
+  <w:LsdException Locked=""false"" Priority=""37"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" Name=""Bibliography""/>
+  <w:LsdException Locked=""false"" Priority=""39"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" QFormat=""true"" Name=""TOC Heading""/>
+  <w:LsdException Locked=""false"" Priority=""41"" Name=""Plain Table 1""/>
+  <w:LsdException Locked=""false"" Priority=""42"" Name=""Plain Table 2""/>
+  <w:LsdException Locked=""false"" Priority=""43"" Name=""Plain Table 3""/>
+  <w:LsdException Locked=""false"" Priority=""44"" Name=""Plain Table 4""/>
+  <w:LsdException Locked=""false"" Priority=""45"" Name=""Plain Table 5""/>
+  <w:LsdException Locked=""false"" Priority=""40"" Name=""Grid Table Light""/>
+  <w:LsdException Locked=""false"" Priority=""46"" Name=""Grid Table 1 Light""/>
+  <w:LsdException Locked=""false"" Priority=""47"" Name=""Grid Table 2""/>
+  <w:LsdException Locked=""false"" Priority=""48"" Name=""Grid Table 3""/>
+  <w:LsdException Locked=""false"" Priority=""49"" Name=""Grid Table 4""/>
+  <w:LsdException Locked=""false"" Priority=""50"" Name=""Grid Table 5 Dark""/>
+  <w:LsdException Locked=""false"" Priority=""51"" Name=""Grid Table 6 Colorful""/>
+  <w:LsdException Locked=""false"" Priority=""52"" Name=""Grid Table 7 Colorful""/>
+  <w:LsdException Locked=""false"" Priority=""46""
+   Name=""Grid Table 1 Light Accent 1""/>
+  <w:LsdException Locked=""false"" Priority=""47"" Name=""Grid Table 2 Accent 1""/>
+  <w:LsdException Locked=""false"" Priority=""48"" Name=""Grid Table 3 Accent 1""/>
+  <w:LsdException Locked=""false"" Priority=""49"" Name=""Grid Table 4 Accent 1""/>
+  <w:LsdException Locked=""false"" Priority=""50"" Name=""Grid Table 5 Dark Accent 1""/>
+  <w:LsdException Locked=""false"" Priority=""51""
+   Name=""Grid Table 6 Colorful Accent 1""/>
+  <w:LsdException Locked=""false"" Priority=""52""
+   Name=""Grid Table 7 Colorful Accent 1""/>
+  <w:LsdException Locked=""false"" Priority=""46""
+   Name=""Grid Table 1 Light Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""47"" Name=""Grid Table 2 Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""48"" Name=""Grid Table 3 Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""49"" Name=""Grid Table 4 Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""50"" Name=""Grid Table 5 Dark Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""51""
+   Name=""Grid Table 6 Colorful Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""52""
+   Name=""Grid Table 7 Colorful Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""46""
+   Name=""Grid Table 1 Light Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""47"" Name=""Grid Table 2 Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""48"" Name=""Grid Table 3 Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""49"" Name=""Grid Table 4 Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""50"" Name=""Grid Table 5 Dark Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""51""
+   Name=""Grid Table 6 Colorful Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""52""
+   Name=""Grid Table 7 Colorful Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""46""
+   Name=""Grid Table 1 Light Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""47"" Name=""Grid Table 2 Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""48"" Name=""Grid Table 3 Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""49"" Name=""Grid Table 4 Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""50"" Name=""Grid Table 5 Dark Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""51""
+   Name=""Grid Table 6 Colorful Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""52""
+   Name=""Grid Table 7 Colorful Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""46""
+   Name=""Grid Table 1 Light Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""47"" Name=""Grid Table 2 Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""48"" Name=""Grid Table 3 Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""49"" Name=""Grid Table 4 Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""50"" Name=""Grid Table 5 Dark Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""51""
+   Name=""Grid Table 6 Colorful Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""52""
+   Name=""Grid Table 7 Colorful Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""46""
+   Name=""Grid Table 1 Light Accent 6""/>
+  <w:LsdException Locked=""false"" Priority=""47"" Name=""Grid Table 2 Accent 6""/>
+  <w:LsdException Locked=""false"" Priority=""48"" Name=""Grid Table 3 Accent 6""/>
+  <w:LsdException Locked=""false"" Priority=""49"" Name=""Grid Table 4 Accent 6""/>
+  <w:LsdException Locked=""false"" Priority=""50"" Name=""Grid Table 5 Dark Accent 6""/>
+  <w:LsdException Locked=""false"" Priority=""51""
+   Name=""Grid Table 6 Colorful Accent 6""/>
+  <w:LsdException Locked=""false"" Priority=""52""
+   Name=""Grid Table 7 Colorful Accent 6""/>
+  <w:LsdException Locked=""false"" Priority=""46"" Name=""List Table 1 Light""/>
+  <w:LsdException Locked=""false"" Priority=""47"" Name=""List Table 2""/>
+  <w:LsdException Locked=""false"" Priority=""48"" Name=""List Table 3""/>
+  <w:LsdException Locked=""false"" Priority=""49"" Name=""List Table 4""/>
+  <w:LsdException Locked=""false"" Priority=""50"" Name=""List Table 5 Dark""/>
+  <w:LsdException Locked=""false"" Priority=""51"" Name=""List Table 6 Colorful""/>
+  <w:LsdException Locked=""false"" Priority=""52"" Name=""List Table 7 Colorful""/>
+  <w:LsdException Locked=""false"" Priority=""46""
+   Name=""List Table 1 Light Accent 1""/>
+  <w:LsdException Locked=""false"" Priority=""47"" Name=""List Table 2 Accent 1""/>
+  <w:LsdException Locked=""false"" Priority=""48"" Name=""List Table 3 Accent 1""/>
+  <w:LsdException Locked=""false"" Priority=""49"" Name=""List Table 4 Accent 1""/>
+  <w:LsdException Locked=""false"" Priority=""50"" Name=""List Table 5 Dark Accent 1""/>
+  <w:LsdException Locked=""false"" Priority=""51""
+   Name=""List Table 6 Colorful Accent 1""/>
+  <w:LsdException Locked=""false"" Priority=""52""
+   Name=""List Table 7 Colorful Accent 1""/>
+  <w:LsdException Locked=""false"" Priority=""46""
+   Name=""List Table 1 Light Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""47"" Name=""List Table 2 Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""48"" Name=""List Table 3 Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""49"" Name=""List Table 4 Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""50"" Name=""List Table 5 Dark Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""51""
+   Name=""List Table 6 Colorful Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""52""
+   Name=""List Table 7 Colorful Accent 2""/>
+  <w:LsdException Locked=""false"" Priority=""46""
+   Name=""List Table 1 Light Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""47"" Name=""List Table 2 Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""48"" Name=""List Table 3 Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""49"" Name=""List Table 4 Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""50"" Name=""List Table 5 Dark Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""51""
+   Name=""List Table 6 Colorful Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""52""
+   Name=""List Table 7 Colorful Accent 3""/>
+  <w:LsdException Locked=""false"" Priority=""46""
+   Name=""List Table 1 Light Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""47"" Name=""List Table 2 Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""48"" Name=""List Table 3 Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""49"" Name=""List Table 4 Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""50"" Name=""List Table 5 Dark Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""51""
+   Name=""List Table 6 Colorful Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""52""
+   Name=""List Table 7 Colorful Accent 4""/>
+  <w:LsdException Locked=""false"" Priority=""46""
+   Name=""List Table 1 Light Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""47"" Name=""List Table 2 Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""48"" Name=""List Table 3 Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""49"" Name=""List Table 4 Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""50"" Name=""List Table 5 Dark Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""51""
+   Name=""List Table 6 Colorful Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""52""
+   Name=""List Table 7 Colorful Accent 5""/>
+  <w:LsdException Locked=""false"" Priority=""46""
+   Name=""List Table 1 Light Accent 6""/>
+  <w:LsdException Locked=""false"" Priority=""47"" Name=""List Table 2 Accent 6""/>
+  <w:LsdException Locked=""false"" Priority=""48"" Name=""List Table 3 Accent 6""/>
+  <w:LsdException Locked=""false"" Priority=""49"" Name=""List Table 4 Accent 6""/>
+  <w:LsdException Locked=""false"" Priority=""50"" Name=""List Table 5 Dark Accent 6""/>
+  <w:LsdException Locked=""false"" Priority=""51""
+   Name=""List Table 6 Colorful Accent 6""/>
+  <w:LsdException Locked=""false"" Priority=""52""
+   Name=""List Table 7 Colorful Accent 6""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Mention""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Smart Hyperlink""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Hashtag""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Unresolved Mention""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""Smart Link""/>
+ </w:LatentStyles>
+</xml><![endif]--><!--[if gte mso 10]>
+<style>
+ /* Style Definitions */
+ table.MsoNormalTable
+	{mso-style-name:""Tabela normal"";
+	mso-tstyle-rowband-size:0;
+	mso-tstyle-colband-size:0;
+	mso-style-noshow:yes;
+	mso-style-priority:99;
+	mso-style-parent:"""";
+	mso-padding-alt:0cm 5.4pt 0cm 5.4pt;
+	mso-para-margin:0cm;
+	mso-pagination:widow-orphan;
+	font-size:11.0pt;
+	font-family:""Calibri"",sans-serif;
+	mso-ascii-font-family:Calibri;
+	mso-ascii-theme-font:minor-latin;
+	mso-hansi-font-family:Calibri;
+	mso-hansi-theme-font:minor-latin;
+	mso-bidi-font-family:""Times New Roman"";
+	mso-bidi-theme-font:minor-bidi;
+	mso-fareast-language:EN-US;}
+</style>
+<![endif]-->
+
+<p class=""MsoNormal"">O átomo de hidrogênio é um átomo com apenas um elétron na eletrosfera. O
+núcleo do átomo de hidrogênio pode ser considerado uma esfera de <span><span class=""note-math"" style=""display: block; min-height: 2.5rem; padding: 0.75rem 1rem; margin-top: 0.75rem; background: rgb(249, 250, 251); border: 1px solid rgb(229, 231, 235); border-radius: 6px; text-align: center; font-size: 1.1rem;""><span class=""katex""><span class=""katex-mathml""><math><semantics><mrow><mn>1</mn><mo separator=""true"">,</mo><mn>2</mn><mi mathvariant=""normal"">.</mi><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>1</mn><mn>5</mn></mrow></msup></mrow><annotation encoding=""application/x-tex"">1,2 . 10^{-15}</annotation></semantics></math></span><span class=""katex-html"" aria-hidden=""true""><span class=""strut"" style=""height: 0.814108em;""></span><span class=""strut bottom"" style=""height: 1.00855em; vertical-align: -0.19444em;""></span><span class=""base""><span class=""mord"">1</span><span class=""mpunct"">,</span><span class=""mord rule"" style=""margin-right: 0.166667em;""></span><span class=""mord"">2</span><span class=""mord"">.</span><span class=""mord"">1</span><span class=""mord""><span class=""mord"">0</span><span class=""msupsub""><span class=""vlist-t""><span class=""vlist-r""><span class=""vlist"" style=""height: 0.814108em;""><span class="""" style=""top: -3.063em; margin-right: 0.05em;""><span class=""pstrut"" style=""height: 2.7em;""></span><span class=""sizing reset-size6 size3 mtight""><span class=""mord mtight""><span class=""mord mtight"">−</span><span class=""mord mtight"">1</span><span class=""mord mtight"">5</span></span></span></span></span></span></span></span></span></span></span></span><span class=""note-latex"" style=""display: none;""></span></span></span> &nbsp;m
+e massa de <span><span class=""note-math"" style=""display: block; min-height: 2.5rem; padding: 0.75rem 1rem; margin-top: 0.75rem; background: rgb(249, 250, 251); border: 1px solid rgb(229, 231, 235); border-radius: 6px; text-align: center; font-size: 1.1rem;""><span class=""katex""><span class=""katex-mathml""><math><semantics><mrow><mn>1</mn><mo separator=""true"">,</mo><mn>7</mn><mi mathvariant=""normal"">.</mi><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>2</mn><mn>7</mn></mrow></msup></mrow><annotation encoding=""application/x-tex"">1,7 . 10^{-27}</annotation></semantics></math></span><span class=""katex-html"" aria-hidden=""true""><span class=""strut"" style=""height: 0.814108em;""></span><span class=""strut bottom"" style=""height: 1.00855em; vertical-align: -0.19444em;""></span><span class=""base""><span class=""mord"">1</span><span class=""mpunct"">,</span><span class=""mord rule"" style=""margin-right: 0.166667em;""></span><span class=""mord"">7</span><span class=""mord"">.</span><span class=""mord"">1</span><span class=""mord""><span class=""mord"">0</span><span class=""msupsub""><span class=""vlist-t""><span class=""vlist-r""><span class=""vlist"" style=""height: 0.814108em;""><span class="""" style=""top: -3.063em; margin-right: 0.05em;""><span class=""pstrut"" style=""height: 2.7em;""></span><span class=""sizing reset-size6 size3 mtight""><span class=""mord mtight""><span class=""mord mtight"">−</span><span class=""mord mtight"">2</span><span class=""mord mtight"">7</span></span></span></span></span></span></span></span></span></span></span></span><span class=""note-latex"" style=""display: none;""></span></span></span> &nbsp;kg. Considerando <span><span class=""note-math"" style=""display: block; min-height: 2.5rem; padding: 0.75rem 1rem; margin-top: 0.75rem; background: rgb(249, 250, 251); border: 1px solid rgb(229, 231, 235); border-radius: 6px; text-align: center; font-size: 1.1rem;""><span class=""katex""><span class=""katex-mathml""><math><semantics><mrow><mi>π</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding=""application/x-tex"">\pi = 3</annotation></semantics></math></span><span class=""katex-html"" aria-hidden=""true""><span class=""strut"" style=""height: 0.64444em;""></span><span class=""strut bottom"" style=""height: 0.64444em; vertical-align: 0em;""></span><span class=""base""><span class=""mord mathit"" style=""margin-right: 0.03588em;"">π</span><span class=""mord rule"" style=""margin-right: 0.277778em;""></span><span class=""mrel"">=</span><span class=""mord rule"" style=""margin-right: 0.277778em;""></span><span class=""mord"">3</span></span></span></span><span class=""note-latex"" style=""display: none;""></span></span></span><span><span class=""note-math"" style=""display: block; min-height: 2.5rem; padding: 0.75rem 1rem; margin-top: 0.75rem; background: rgb(249, 250, 251); border: 1px solid rgb(229, 231, 235); border-radius: 6px; text-align: center; font-size: 1.1rem;"">&nbsp;<span class=""note-latex"" style=""display: none;""></span></span></span>&nbsp;, a densidade
+do átomo de hidrogênio e o número atômico do átomo (Z) são dados por: </p>
+
+","<!--[if gte mso 9]><xml>
+ <o:OfficeDocumentSettings>
+  <o:AllowPNG/>
+ </o:OfficeDocumentSettings>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:View>Normal</w:View>
+  <w:Zoom>0</w:Zoom>
+  <w:TrackMoves/>
+  <w:TrackFormatting/>
+  <w:HyphenationZone>21</w:HyphenationZone>
+  <w:PunctuationKerning/>
+  <w:ValidateAgainstSchemas/>
+  <w:SaveIfXMLInvalid>false</w:SaveIfXMLInvalid>
+  <w:IgnoreMixedContent>false</w:IgnoreMixedContent>
+  <w:AlwaysShowPlaceholderText>false</w:AlwaysShowPlaceholderText>
+  <w:DoNotPromoteQF/>
+  <w:LidThemeOther>PT-BR</w:LidThemeOther>
+  <w:LidThemeAsian>X-NONE</w:LidThemeAsian>
+  <w:LidThemeComplexScript>X-NONE</w:LidThemeComplexScript>
+  <w:Compatibility>
+   <w:BreakWrappedTables/>
+   <w:SnapToGridInCell/>
+   <w:WrapTextWithPunct/>
+   <w:UseAsianBreakRules/>
+   <w:DontGrowAutofit/>
+   <w:SplitPgBreakAndParaMark/>
+   <w:EnableOpenTypeKerning/>
+   <w:DontFlipMirrorIndents/>
+   <w:OverrideTableStyleHps/>
+  </w:Compatibility>
+  <m:mathPr>
+   <m:mathFont m:val=""Cambria Math""/>
+   <m:brkBin m:val=""before""/>
+   <m:brkBinSub m:val=""&#45;-""/>
+   <m:smallFrac m:val=""off""/>
+   <m:dispDef/>
+   <m:lMargin m:val=""0""/>
+   <m:rMargin m:val=""0""/>
+   <m:defJc m:val=""centerGroup""/>
+   <m:wrapIndent m:val=""1440""/>
+   <m:intLim m:val=""subSup""/>
+   <m:naryLim m:val=""undOvr""/>
+  </m:mathPr></w:WordDocument>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:LatentStyles DefLockedState=""false"" DefUnhideWhenUsed=""false""
+  DefSemiHidden=""false"" DefQFormat=""false"" DefPriority=""99""
+  LatentStyleCount=""376"">
+  <w:LsdException Locked=""false"" Priority=""0"" QFormat=""true"" Name=""Normal""/>
+  <w:LsdException Locked=""false"" Priority=""9"" QFormat=""true"" Name=""heading 1""/>
+  <w:LsdException Locked=""false"" Priority=""9"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" QFormat=""true"" Name=""heading 2""/>
+  <w:LsdException Locked=""false"" Priority=""9"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" QFormat=""true"" Name=""heading 3""/>
+  <w:LsdException Locked=""false"" Priority=""9"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" QFormat=""true"" Name=""heading 4""/>
+  <w:LsdException Locked=""false"" Priority=""9"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" QFormat=""true"" Name=""heading 5""/>
+  <w:LsdException Locked=""false"" Priority=""9"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" QFormat=""true"" Name=""heading 6""/>
+  <w:LsdException Locked=""false"" Priority=""9"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" QFormat=""true"" Name=""heading 7""/>
+  <w:LsdException Locked=""false"" Priority=""9"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" QFormat=""true"" Name=""heading 8""/>
+  <w:LsdException Locked=""false"" Priority=""9"" SemiHidden=""true""
+   UnhideWhenUsed=""true"" QFormat=""true"" Name=""heading 9""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""index 1""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUsed=""true""
+   Name=""index 2""/>
+  <w:LsdException Locked=""false"" SemiHidden=""true"" UnhideWhenUse
+
+
+
+Quero criar um .ipynb que vai consumir C:\Users\gabrielcamargos\projetos\mineracaoDeDados\trabalho\result_questions_pluri.xlsx e fazer essa clusterizacao e text_mining e posteriormente fazer o artigo

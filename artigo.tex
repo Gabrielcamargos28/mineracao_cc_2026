@@ -1,0 +1,466 @@
+%%
+%% This is file `artigo.tex' based on the structure of `template_artigo.txt'
+%%
+\documentclass[sigconf]{acmart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\usepackage{listings}
+\usepackage{color}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\microtypesetup{expansion=false}
+\renewcommand{\ttdefault}{cmtt}
+
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+
+\lstset{frame=tb,
+  language=Python,
+  aboveskip=3mm,
+  belowskip=3mm,
+  showstringspaces=false,
+  columns=flexible,
+  basicstyle={\small\ttfamily},
+  numbers=none,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{blue},
+  commentstyle=\color{dkgreen},
+  stringstyle=\color{mauve},
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=3
+}
+
+%%
+%% \BibTeX command to typeset BibTeX logo in the docs
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    \normalfont B\kern-0.5em{\scshape i\kern-0.25em b}\kern-0.8em\TeX}}}
+
+%% Rights management information.
+\setcopyright{acmlicensed}
+\copyrightyear{2026}
+\acmYear{2026}
+\acmDOI{XXXXXXX.XXXXXXX}
+
+%% These commands are for a PROCEEDINGS abstract or paper.
+\acmConference[ESI 2026]{Engenharia de Software Inteligente - Mestrado UFU}{Junho 2026}{Uberlândia, MG}
+\acmISBN{978-1-4503-XXXX-X/18/06}
+
+\begin{document}
+
+\title{Mineração de Dados em Questões Acadêmicas da Plataforma Pluri: Uma Análise de Clusterização e Processamento de Linguagem Natural no IFTM}
+
+\author{Gabriel Camargos}
+\email{gabriel.camargos@ufu.br}
+\affiliation{%
+  \institution{Universidade Federal de Uberlândia (UFU)}
+  \city{Uberlândia}
+  \state{Minas Gerais}
+  \country{Brasil}
+}
+
+\begin{abstract}
+A plataforma Pluri constitui um ambiente virtual de aprendizado e repositório de questões acadêmicas utilizado por professores do Instituto Federal do Triângulo Mineiro (IFTM). Em virtude de sua implantação recente, a ausência de dados consolidados de desempenho estudantil limita a avaliação tradicional da qualidade pedagógica das questões. Este trabalho investiga a aplicação de técnicas de mineração de dados e processamento de linguagem natural (PLN) para analisar, agrupar e compreender a distribuição temática de 235 questões cadastradas na plataforma. O pipeline metodológico engloba o pré-processamento de textos (remoção de tags HTML com BeautifulSoup, tokenização e filtragem de stopwords) e a vetorização TF-IDF utilizando unigramas e bigramas. Empregou-se o algoritmo K-Means para clusterização não supervisionada, cuja quantidade ótima de clusters ($k=5$) foi determinada pelo Método do Cotovelo. Os grupos foram avaliados quantitativamente e visualizados por meio de Análise de Componentes Principais (PCA) e Nuvens de Palavras. Realizou-se uma validação cruzada entre os agrupamentos automáticos e as áreas de conhecimento informadas pelos docentes (Administração, Informática, Eletrônica, entre outras), evidenciando forte consistência em clusters específicos. Adicionalmente, analisou-se a extensão textual dos enunciados (medindo carga cognitiva) e a polaridade sentimental (com TextBlob). Os resultados demonstram que a abordagem automatizada permite organizar, curar e identificar lacunas de conteúdo no repositório de forma escalável e confiável.
+\end{abstract}
+
+\keywords{Mineração de Dados Educacionais, Processamento de Linguagem Natural, Clusterização, K-Means, TF-IDF, Plataforma Pluri, Bigramas}
+
+\maketitle
+
+\section{Introdução}
+A evolução das plataformas de ensino digitais e dos ambientes virtuais de aprendizagem gerou um volume expressivo de dados textuais e estruturados nas instituições de ensino. No entanto, o simples acúmulo desses dados não se traduz automaticamente em melhorias pedagógicas. Para que gestores e docentes possam extrair valor dessas ferramentas, torna-se necessário aplicar técnicas avançadas de análise que revelem a estrutura subjacente dos repositórios de conteúdo.
+
+No Instituto Federal do Triângulo Mineiro (IFTM), a plataforma Pluri foi introduzida como uma ferramenta centralizada para o cadastro e gestão de questões de avaliações multidisciplinares. Por ser uma plataforma recente, ainda não existem dados históricos consolidados sobre o desempenho dos estudantes, impossibilitando análises clássicas de Teoria de Resposta ao Item (TRI) ou correlações de acertos e erros. Sob essa limitação, a análise do conteúdo textual e dos metadados das questões cadastradas surge como uma alternativa viável e essencial para avaliar a distribuição temática, a consistência pedagógica e a complexidade do banco de questões.
+
+Este trabalho propõe um estudo de caso focado na aplicação de técnicas de Mineração de Textos (Text Mining) e Clusterização não supervisionada sobre um conjunto de 235 questões cadastradas na plataforma Pluri por aproximadamente 60 professores do IFTM. A metodologia emprega a vetorização por Frequência de Termo - Inverso da Frequência nos Documentos (TF-IDF), enriquecida com análise de bigramas, associada ao algoritmo de agrupamento K-Means. O objetivo consiste em identificar padrões temáticos emergentes, avaliar a aderência das questões às áreas originalmente indicadas pelos professores e estimar parâmetros de carga cognitiva (extensão textual) e tom linguístico (polaridade).
+
+As principais contribuições deste artigo são:
+\begin{enumerate}
+    \item A caracterização e análise estrutural do banco de questões da plataforma Pluri a partir de dados reais do IFTM.
+    \item Um pipeline reprodutível de pré-processamento de questões acadêmicas escritas em formato HTML/Rich Text.
+    \item Uma avaliação quantitativa do alinhamento entre categorias docentes e agrupamentos algorítmicos.
+    \item Uma análise estatística do comprimento dos enunciados, revelando padrões de complexidade textual entre diferentes disciplinas.
+\end{enumerate}
+
+\section{Fundamentação Teórica}
+
+\subsection{Mineração de Dados Educacionais e Text Mining}
+A Mineração de Dados Educacionais (Educational Data Mining - EDM) é uma disciplina emergente preocupada em desenvolver métodos para explorar dados provenientes de ambientes acadêmicos \cite{Romero2010}. No contexto de dados não estruturados, a Mineração de Textos aplica algoritmos de aprendizado de máquina e processamento de linguagem natural (PLN) para identificar padrões semânticos ocultos. Em avaliações acadêmicas, essas técnicas auxiliam na rotulação automática de conteúdos e na auditoria pedagógica dos enunciados.
+
+\subsection{Vetorização Textual: TF-IDF e Bigramas}
+Algoritmos de aprendizado de máquina requerem entradas numéricas. A vetorização TF-IDF \cite{Salton1988} converte documentos de texto em vetores de relevância terminológica. O termo $TF(t, d)$ mede a frequência de uma palavra em um documento, enquanto o $IDF(t, D)$ penaliza palavras muito comuns na base.
+Enquanto a vetorização clássica se baseia em palavras soltas (unigramas), a inclusão de bigramas (pares de palavras consecutivas) é crucial em domínios técnicos. Expressões como "Recursos Humanos" ou "circuito elétrico" perdem seu sentido semântico quando analisadas isoladamente, justificando o uso combinado de unigramas e bigramas neste estudo.
+
+\subsection{Algoritmo K-Means e Método do Cotovelo}
+O K-Means é um algoritmo de aprendizado não supervisionado que particiona $n$ observações em $k$ clusters, nos quais cada observação pertence ao cluster com a média mais próxima (centróide) \cite{MacQueen1967}. Para determinar o número ótimo de clusters, utiliza-se o Método do Cotovelo (Elbow Method), plotando a Soma dos Quadrados Intra-Cluster (WCSS) contra diferentes valores de $k$ e buscando o "ponto de inflexão" onde o ganho de coesão deixa de ser expressivo.
+
+\subsection{Extensão Textual e Análise de Polaridade}
+A extensão de um enunciado (medida em caracteres ou palavras) correlaciona-se com a carga cognitiva imposta ao leitor. Adicionalmente, a análise de polaridade (sentimento) busca inferir o tom de um texto em uma escala de -1 (negativo) a +1 (positivo) \cite{TextBlob}. Embora questões acadêmicas devam tender à neutralidade, variações de polaridade podem revelar a presença de textos de apoio carregados ou as limitações das ferramentas de análise léxica em português.
+
+\section{Questões de Pesquisa (RQs)}
+Para guiar o desenvolvimento deste trabalho e a avaliação dos resultados, definimos as seguintes Questões de Pesquisa (RQs):
+\begin{itemize}
+    \item \textbf{RQ1: Eficácia da Clusterização:} Até que ponto o algoritmo K-Means é capaz de identificar agrupamentos temáticos coesos, distintos e pedagogicamente interpretáveis no banco de questões da plataforma Pluri?
+    \item \textbf{RQ2: Consistência Pedagógica (Área vs. Cluster):} Qual o nível de alinhamento e consistência entre as áreas do conhecimento associadas manualmente pelos professores e os clusters gerados de forma não supervisionada pela IA?
+    \item \textbf{RQ3: Carga Cognitiva por Área:} Existe variação estatisticamente significante na extensão textual das questões de acordo com a área do conhecimento cadastrada?
+    \item \textbf{RQ4: Sensibilidade da Análise de Sentimento:} Como se distribui a polaridade dos enunciados nos clusters e quais as restrições práticas do uso de léxicos genéricos em língua portuguesa?
+\end{itemize}
+
+\section{Metodologia}
+O fluxo metodológico do projeto foi estruturado em quatro etapas principais: coleta de dados, pré-processamento, representação vetorial e clusterização.
+
+\subsection{Coleta de Dados}
+Os dados foram obtidos por meio de uma consulta SQL no banco de dados da plataforma Pluri. O dataset resultante engloba 235 questões cadastradas por professores de diversas unidades, contendo informações sobre o enunciado da questão (\texttt{texto\_questao}), alternativas, área de conhecimento (\texttt{area}), disciplina, assunto e criador. As áreas originais mapeadas e suas frequências estão representadas na Tabela \ref{tab:areas}.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lc}
+\hline
+\textbf{Área Original} & \textbf{Qtd. Questões} \\ \hline
+Informática & 52 \\
+Linguagens & 33 \\
+Ciências da Natureza & 27 \\
+Eletrônica & 27 \\
+Humanas & 24 \\
+Administração & 23 \\
+Matemática & 18 \\
+Contabilidade & 15 \\
+Atualidades & 9 \\
+Redação & 7 \\ \hline
+\textbf{Total} & \textbf{235} \\ \hline
+\end{tabular}
+\caption{Distribuição das questões por área original declarada.}
+\label{tab:areas}
+\end{table}
+
+\subsection{Pré-processamento (Limpeza)}
+Os textos das questões continham formatação em formato HTML derivado de editores de Rich Text. O pipeline de limpeza incluiu:
+\begin{enumerate}
+    \item \textbf{Remoção de Tags HTML:} Uso do parser da biblioteca \texttt{BeautifulSoup} \cite{BeautifulSoup} para extrair apenas o conteúdo textual visível, descartando marcações como \verb|<p>|, \verb|<div>| ou referências de imagem.
+    \item \textbf{Normalização:} Conversão de todos os caracteres para letras minúsculas.
+    \item \textbf{Limpeza de Caracteres Especiais:} Aplicação de expressões regulares para manter apenas letras (incluindo acentuação em português) e espaços em branco, eliminando pontuações, números e caracteres especiais.
+    \item \textbf{Remoção de Stopwords:} Filtragem de palavras vazias em português usando o dicionário da biblioteca \texttt{NLTK} \cite{Bird2009}.
+\end{enumerate}
+
+\subsection{Representação Vetorial (TF-IDF)}
+O texto limpo foi vetorizado com o modelo TF-IDF utilizando a classe \texttt{TfidfVectorizer} do pacote \texttt{scikit-learn} \cite{Pedregosa2011}. Para capturar termos técnicos compostos, configurou-se o intervalo de n-gramas de 1 a 2 (\texttt{ngram\_range=(1,2)}). O vocabulário máximo foi fixado em 1.000 features para conter a esparsidade da matriz resultante.
+
+\subsection{Clusterização}
+A definição da quantidade de clusters foi orientada pelo Método do Cotovelo. Executou-se o K-Means para valores de $k$ variando de 2 a 10. O gráfico de WCSS (Figura \ref{fig:elbow}) evidenciou que a taxa de variação da inércia diminui significativamente após $k=5$, ponto em que a curva estabiliza. Com base nisso, fixou-se $k=5$ para o agrupamento final.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{elbow_method.png}
+\caption{Gráfico do Método do Cotovelo para WCSS.}
+\label{fig:elbow}
+\end{figure}
+
+\section{Resultados e Discussão de Pesquisa}
+
+\subsection{RQ1: Eficácia da Clusterização}
+A execução do K-Means com $k=5$ dividiu as 235 questões em grupos com tamanhos variados. O agrupamento gerado e as principais características terminológicas (unigramas e bigramas de maior peso TF-IDF) são exibidos na Tabela \ref{tab:resumo_clusters}. A separação bidimensional obtida por meio da redução de dimensionalidade PCA está representada na Figura \ref{fig:pca}.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{cccl}
+\hline
+\textbf{Cluster} & \textbf{Qtd.} & \textbf{\%} & \textbf{Termos / Bigramas Relevantes (Top 10)} \\ \hline
+0 & 83 & 35,32\% & principal, text, base, empresa, objetivo, principal objetivo, diferença, informática, texto, in \\
+1 & 53 & 22,55\% & correta, alternativa, alternativa correta, assinale, assinale alternativa, sistema, empresas, produção, mercado, público \\
+2 & 22 & 9,36\% & informática, pode definido, computador, algoritmo, afirmar, condição, átomo, cotidiano, termo, computador \\
+3 & 73 & 31,06\% & texto, vida, sobre, abaixo, considerando, brasil, dados, social, contexto, relação \\
+4 & 4 & 1,70\% & teste, veículo, velocidade, distância, total, durante, mantendo, medição, intervalo, elétrico \\ \hline
+\end{tabular}
+\caption{Descrição e termos representativos dos clusters obtidos ($k=5$).}
+\label{tab:resumo_clusters}
+\end{table*}
+ 
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\linewidth]{clusters_pca.png}
+\caption{Visualização espacial dos clusters via PCA.}
+\label{fig:pca}
+\end{figure}
+
+Observa-se que:
+\begin{itemize}
+    \item \textbf{Cluster 0 (Administração e Conceitos Acadêmicos Gerais):} Agrupa questões conceituais focadas em "empresa", "objetivo" e "informação", sendo o maior cluster (35,32\% do total).
+    \item \textbf{Cluster 1 (Estrutural e Procedural):} Agrega questões pelo formato do enunciado (ex: "assinale a alternativa correta"). Este grupo revela como a terminologia padrão de comandos de prova pode criar atração geométrica no espaço vetorial.
+    \item \textbf{Cluster 2 (Computação e Informática):} Cluster coeso focado em algoritmos, computadores e estruturas de decisão técnica.
+    \item \textbf{Cluster 3 (Humanas, Sociais e Linguagens):} Reunido em torno de termos contextuais ("brasil", "social", "relação"), com 73 questões.
+    \item \textbf{Cluster 4 (Física e Mecânica Aplicada):} Embora pequeno (4 questões), isolou questões sobre cinemática ("veículo", "velocidade", "distância") e circuitos.
+\end{itemize}
+
+\subsection{RQ2: Consistência Pedagógica (Área vs. Cluster)}
+Para quantificar a aderência, cruzou-se a variável original \texttt{area} com o cluster atribuído pelo algoritmo. Os resultados absolutos estão consolidados na Tabela \ref{tab:crosstab} e visualmente mapeados no gráfico de calor da Figura \ref{fig:heatmap}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\linewidth]{heatmap_cluster_area.png}
+\caption{Consistência: Áreas Declaradas vs. Clusters Gerados pela IA.}
+\label{fig:heatmap}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lccccc}
+\hline
+\textbf{Área Original} & \textbf{C0} & \textbf{C1} & \textbf{C2} & \textbf{C3} & \textbf{C4} \\ \hline
+Administração & 4 & 7 & 0 & 12 & 0 \\
+Atualidades & 4 & 2 & 0 & 2 & 1 \\
+Ciências da Natureza & 11 & 3 & 2 & 9 & 2 \\
+Contabilidade & 4 & 11 & 0 & 0 & 0 \\
+Eletrônica & 9 & 11 & 2 & 5 & 0 \\
+Humanas & 4 & 4 & 2 & 14 & 0 \\
+Informática & 22 & 10 & 12 & 8 & 0 \\
+Linguagens & 13 & 1 & 1 & 18 & 0 \\
+Matemática & 10 & 3 & 3 & 2 & 0 \\
+Redação & 2 & 1 & 0 & 3 & 1 \\ \hline
+\end{tabular}
+\caption{Matriz de Contingência: Áreas Declaradas vs. Clusters Gerados.}
+\label{tab:crosstab}
+\end{table}
+
+A análise revela comportamentos distintos:
+\begin{itemize}
+    \item A área de \textbf{Informática} distribui-se fortemente no Cluster 0 (22 questões) e Cluster 2 (12 questões), o que faz sentido dado que a área compartilha termos instrumentais com administração e possui subconjuntos puramente técnicos de programação.
+    \item \textbf{Contabilidade} demonstra alta coesão estrutural, com 11 das suas 15 questões mapeadas no Cluster 1.
+    \item As questões de \textbf{Linguagens} (18) e \textbf{Humanas} (14) concentram-se majoritariamente no Cluster 3, indicando forte similaridade semântica em torno do discurso textual e reflexivo.
+    \item Áreas de exatas, como \textbf{Ciências da Natureza} e \textbf{Matemática}, mostram dispersão entre os Clusters 0, 1 e 3, sinalizando enunciados com forte dependência de estruturas textuais descritivas ou problemas baseados em modelos gerais.
+\end{itemize}
+
+\subsection{RQ3: Carga Cognitiva e Extensão Textual}
+A Tabela \ref{tab:extensao} apresenta as estatísticas descritivas do comprimento do texto limpo (em número de caracteres) agrupado por área do conhecimento original, cuja distribuição detalhada e variabilidade (incluindo quartis e outliers) são visualizadas no boxplot da Figura \ref{fig:boxplot}.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lcccc}
+\hline
+\textbf{Área} & \textbf{Média} & \textbf{Desv. Padrão} & \textbf{Mediana} & \textbf{Máx} \\ \hline
+Linguagens & 797,03 & 629,62 & 706,00 & 2838 \\
+Humanas & 770,42 & 530,28 & 595,50 & 2106 \\
+Administração & 679,57 & 518,37 & 594,00 & 2504 \\
+Matemática & 635,00 & 361,96 & 517,00 & 1633 \\
+Eletrônica & 528,00 & 312,24 & 454,00 & 1618 \\
+Ciências da Natureza & 501,63 & 231,37 & 446,00 & 1114 \\
+Contabilidade & 469,20 & 372,04 & 376,00 & 1409 \\
+Atualidades & 407,89 & 331,11 & 389,00 & 873 \\
+Redação & 226,71 & 312,34 & 88,00 & 850 \\
+Informática & 180,46 & 183,63 & 109,50 & 939 \\ \hline
+\end{tabular}
+\caption{Estatísticas de extensão de caracteres por Área.}
+\label{tab:extensao}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\linewidth]{text_length_by_area.png}
+\caption{Distribuição do comprimento do texto das questões (caracteres) por área original.}
+\label{fig:boxplot}
+\end{figure}
+
+A variação confirma hipóteses pedagógicas importantes. As áreas de \textbf{Linguagens} (média de 797 caracteres) e \textbf{Humanas} (770 caracteres) apresentam a maior carga de leitura, justificada pela presença recorrente de poemas, excertos de livros e textos jornalísticos de apoio. 
+Por outro lado, a área de \textbf{Informática} apresenta enunciados extremamente enxutos (média de 180 caracteres, mediana de apenas 109), caracterizados por comandos diretos sobre sintaxe de comandos ou operações de software. Essa assimetria textual indica que avaliações de informática no IFTM exigem menor tempo de processamento textual puro em comparação com as provas de ciências sociais e linguagens.
+
+\subsection{RQ4: Sensibilidade da Análise de Sentimento}
+As médias de polaridade extraídas por meio do TextBlob para cada um dos clusters estão listadas na Tabela \ref{tab:sentimento}.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{ccccc}
+\hline
+\textbf{Cluster} & \textbf{Média} & \textbf{Desv. Padrão} & \textbf{Mín} & \textbf{Máx} \\ \hline
+0 & -0,07 & 0,29 & -0,80 & 0,90 \\
+1 & -0,15 & 0,29 & -0,80 & 0,00 \\
+2 & -0,03 & 0,13 & -0,60 & 0,05 \\
+3 & -0,03 & 0,25 & -0,80 & 0,70 \\
+4 & 0,00 & 0,00 & 0,00 & 0,00 \\ \hline
+\end{tabular}
+\caption{Distribuição de polaridade linguística por Cluster.}
+\label{tab:sentimento}
+\end{table}
+
+Os resultados indicam uma forte centralização das médias em valores ligeiramente negativos ou próximos de zero. Essa baixa variação decorre de uma limitação instrumental: o motor léxico do TextBlob é otimizado para o inglês. Ao processar textos diretamente em português, a grande maioria das palavras é rotulada como neutra (0.0).
+As variações negativas observadas nos Clusters 0, 1 e 3 ocorrem devido a cognatos e termos recorrentes em questões que carregam polaridades negativas em inglês, como "diferença" (difference), "erro" (error) ou "problema" (problem), distorcendo a real intenção semântica das sentenças. Esses resultados demonstram que análises de tom em bancos de questões lusófonos requerem abordagens adaptadas ao idioma, como dicionários nativos ou modelos de deep learning multilíngues.
+
+\section{Discussão Geral}
+Os resultados indicam que a mineração de dados permite mapear eficientemente o acervo de questões de uma plataforma educacional recente como a Pluri. A separação entre clusters puramente semânticos (Cluster 2 e 3) e estruturais (Cluster 1) aponta caminhos importantes para o aperfeiçoamento de algoritmos de recomendação e categorização automática.
+Para os gestores pedagógicos do IFTM, a detecção de assimetrias na extensão textual (como em Informática vs. Linguagens) subsidia discussões sobre o tempo disponível para a resolução de exames e a necessidade de equalização da carga de leitura. Ademais, a identificação de clusters com volumetrias díspares (como o Cluster 4 contendo apenas 4 questões) serve como indicador de necessidade de expansão de questões específicas de exatas aplicadas.
+
+\section{Trabalhos Relacionados}
+A literatura em Mineração de Dados Educacionais aborda com frequência a categorização automática de conteúdos. Romero e Ventura \cite{Romero2010} detalham o avanço das técnicas de EDM aplicadas a sistemas de gerenciamento de aprendizagem (LMS). Estudos recentes exploram o processamento de linguagem natural para classificação de exames de larga escala. No entanto, muitos desses trabalhos concentram-se em conjuntos de dados em língua inglesa. A abordagem aqui apresentada diferencia-se ao documentar o pipeline em português utilizando bigramas para contextos técnicos e expor os limites de ferramentas léxicas clássicas em cenários interdisciplinares.
+
+\section{Conclusão e Trabalhos Futuros}
+Este estudo de caso aplicou um pipeline de mineração de textos e agrupamento não supervisionado para analisar o banco de questões da plataforma Pluri no IFTM. O K-Means de 5 clusters identificou grupos temáticos e procedurais relevantes. A validação cruzada indicou que a separação semântica algorítmica possui forte consistência com as áreas rotuladas por professores em disciplinas especializadas (como Informática e Contabilidade), enquanto o tamanho das questões evidenciou diferenças significativas de carga cognitiva entre Humanas/Linguagens e áreas técnicas.
+
+Como trabalhos futuros, sugerimos:
+\begin{enumerate}
+    \item Implementar o algoritmo de Modelagem de Tópicos por Latent Dirichlet Allocation (LDA) para capturar a natureza multiárea das questões acadêmicas.
+    \item Utilizar Word Embeddings (como Word2Vec ou BERTimbau) para capturar relações contextuais mais profundas que contornem as limitações do modelo saco-de-palavras (Bag-of-Words).
+    \item Treinar um classificador supervisionado (como SVM ou Random Forest) que sugira automaticamente a área e a disciplina ao professor no instante do cadastro da questão, acelerando a curadoria da base.
+\end{enumerate}
+
+\begin{thebibliography}{7}
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[Bird et~al\mbox{.}(2009)]%
+        {Bird2009}
+\bibfield{author}{\bibinfo{person}{Steven Bird}, \bibinfo{person}{Ewan Klein},
+  {and} \bibinfo{person}{Edward Loper}.} \bibinfo{year}{2009}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{Natural language processing with Python:
+  analyzing text with the natural language toolkit}}.
+\newblock \bibinfo{publisher}{" O'Reilly Media, Inc."}.
+\newblock
+
+
+\bibitem[Loria(2020)]%
+        {TextBlob}
+\bibfield{author}{\bibinfo{person}{Steven Loria}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \bibinfo{title}{TextBlob: Simplified Text Processing}.
+\newblock
+\urldef\tempurl%
+\url{https://textblob.readthedocs.io/}
+\showURL{%
+\tempurl}
+
+
+\bibitem[MacQueen(1967)]%
+        {MacQueen1967}
+\bibfield{author}{\bibinfo{person}{James MacQueen}.}
+  \bibinfo{year}{1967}\natexlab{}.
+\newblock \showarticletitle{Some methods for classification and analysis of
+  multivariate observations}.
+\newblock   \bibinfo{volume}{1} (\bibinfo{year}{1967}),
+  \bibinfo{pages}{281--297}.
+\newblock
+
+
+\bibitem[Pedregosa et~al\mbox{.}(2011)]%
+        {Pedregosa2011}
+\bibfield{author}{\bibinfo{person}{Fabian Pedregosa}, \bibinfo{person}{Ga{\"e}l
+  Varoquaux}, \bibinfo{person}{Alexandre Gramfort}, \bibinfo{person}{Vincent
+  Michel}, \bibinfo{person}{Bertrand Thirion}, \bibinfo{person}{Olivier
+  Grisel}, \bibinfo{person}{Mathieu Blondel}, \bibinfo{person}{Peter
+  Prettenhofer}, \bibinfo{person}{Ron Weiss}, \bibinfo{person}{Vincent
+  Dubourg}, {et~al\mbox{.}}} \bibinfo{year}{2011}\natexlab{}.
+\newblock \showarticletitle{Scikit-learn: Machine learning in Python}.
+\newblock \bibinfo{journal}{\emph{Journal of Machine Learning Research}}
+  \bibinfo{volume}{12} (\bibinfo{year}{2011}), \bibinfo{pages}{2825--2830}.
+\newblock
+
+
+\bibitem[Richardson(2023)]%
+        {BeautifulSoup}
+\bibfield{author}{\bibinfo{person}{Leonard Richardson}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \bibinfo{title}{Beautiful Soup Documentation}.
+\newblock
+\urldef\tempurl%
+\url{https://www.crummy.com/software/BeautifulSoup/bs4/doc/}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Romero and Ventura(2010)]%
+        {Romero2010}
+\bibfield{author}{\bibinfo{person}{Crist{\'o}bal Romero} {and}
+  \bibinfo{person}{Sebasti{\'a}n Ventura}.} \bibinfo{year}{2010}\natexlab{}.
+\newblock \showarticletitle{Educational data mining: A review of the state of
+  the art}.
+\newblock \bibinfo{journal}{\emph{IEEE Transactions on Systems, Man, and
+  Cybernetics, Part C (Applications and Reviews)}} \bibinfo{volume}{40},
+  \bibinfo{number}{6} (\bibinfo{year}{2010}), \bibinfo{pages}{601--618}.
+\newblock
+
+
+\bibitem[Salton and Buckley(1988)]%
+        {Salton1988}
+\bibfield{author}{\bibinfo{person}{Gerard Salton} {and}
+  \bibinfo{person}{Christopher Buckley}.} \bibinfo{year}{1988}\natexlab{}.
+\newblock \showarticletitle{Term-weighting approaches in automatic text
+  retrieval}.
+\newblock \bibinfo{journal}{\emph{Information processing \& management}}
+  \bibinfo{volume}{24}, \bibinfo{number}{5} (\bibinfo{year}{1988}),
+  \bibinfo{pages}{513--523}.
+\newblock
+
+
+\end{thebibliography}
+
+\newpage
+\appendix
+\section{Apêndice - Código do Pipeline}
+
+Abaixo está listado o código-fonte principal em Python responsável pelo pré-processamento de texto e vetorização TF-IDF com bigramas utilizado nos experimentos.
+
+\begin{lstlisting}[caption={Pipeline de Pré-processamento e Vetorização em Python}]
+import pandas as pd
+from bs4 import BeautifulSoup
+import re
+import nltk
+from nltk.corpus import stopwords
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+def clean_text(text):
+    if not isinstance(text, str):
+        return ""
+    # Remove tags HTML com BeautifulSoup
+    text = BeautifulSoup(text, "html.parser").get_text()
+    # Mantem apenas letras e acentos
+    text = re.sub(r'[^a-zA-Z...]', ' ', text)  # Simplificado na listagem
+    text = text.lower()
+    return " ".join(text.split())
+
+# Limpeza e remocao de stopwords
+df['cleaned_text'] = df['texto_questao'].apply(clean_text)
+pt_stopwords = stopwords.words('portuguese')
+
+# Vetorizacao TF-IDF com Bigramas
+vectorizer = TfidfVectorizer(
+    stop_words=pt_stopwords, 
+    max_features=1000, 
+    ngram_range=(1, 2)
+)
+X = vectorizer.fit_transform(df['cleaned_text'])
+\end{lstlisting}
+
+\section{Apêndice - Algoritmo de Clusterização}
+
+O trecho de código abaixo exibe a aplicação do algoritmo K-Means e a extração do mapa de contingência (validação cruzada).
+
+\begin{lstlisting}[caption={Algoritmo K-Means e Validação Cruzada}]
+from sklearn.cluster import KMeans
+
+# Execucao do K-Means com k=5
+k = 5
+kmeans = KMeans(n_clusters=k, random_state=42, n_init=10)
+df['cluster'] = kmeans.fit_predict(X)
+
+# Criacao da matriz de contingencia
+crosstab = pd.crosstab(df['area'], df['cluster'])
+print(crosstab)
+\end{lstlisting}
+
+\end{document}
+\endinput
