@@ -6,14 +6,29 @@ O objetivo do projeto é analisar semanticamente os enunciados das questões, id
 
 ---
 
+## 📝 Artigo e Notebook (Acesso Rápido)
+
+Para facilitar a correção e avaliação, você pode acessar diretamente os arquivos principais nos links abaixo:
+
+* 📄 **[Artigo Científico em PDF](./artigo/Artigo_CC_Mineracao.pdf)**: Relatório completo estruturado no formato ACM/IEEE.
+* 📓 **[Notebook do Projeto (Jupyter)](./projeto_final.ipynb)**: Todo o pipeline executado passo a passo com visualizações interativas.
+* 🐍 **Scripts de Execução**: [Análise Base](./run_analysis.py) | [Análise Avançada](./run_analysis_advanced.py)
+
+---
+
 ## 📂 Estrutura do Repositório
 
 O projeto foi estruturado de forma limpa e organizada para facilidade de leitura e reprodução dos experimentos:
 
 ```text
-├── advanced_results/          # Resultados da análise avançada (bigramas e sentimento)
-│   ├── sentiment_per_cluster.csv
-│   └── top_bigrams.csv
+├── advanced_results/          # Resultados da análise avançada (bigramas, sentimento e resumo)
+│   ├── cluster_summary.csv        # Resumo dos clusters com palavras-chave principais e contagem
+│   ├── sentiment_per_cluster.csv  # Análise de sentimento (polaridade média) por cluster
+│   └── top_bigrams.csv            # Principais bigramas identificados em cada cluster
+├── artigo/                    # Artigo científico escrito em formato LaTeX
+│   ├── artigo.tex                 # Código-fonte LaTeX estruturado no padrão ACM/IEEE
+│   ├── references.bib             # Referências bibliográficas no formato BibTeX
+│   └── Artigo_CC_Mineracao.pdf    # Artigo final compilado e formatado em PDF
 ├── clusters_wordclouds/       # Nuvens de palavras para cada um dos 5 clusters gerados
 │   ├── cluster_0_wordcloud.png
 │   ├── cluster_1_wordcloud.png
@@ -30,10 +45,7 @@ O projeto foi estruturado de forma limpa e organizada para facilidade de leitura
 │   ├── clusters_pca.png               # Projeção bidimensional (PCA) dos clusters
 │   ├── heatmap_cluster_area.png       # Matriz de consistência (Áreas originais vs Clusters da IA)
 │   └── text_length_by_area.png        # Distribuição de tamanho das questões por área
-├── .gitignore                 # Arquivo de exclusão para o Git (ignora arquivos temporários LaTeX e caches)
-├── artigo.tex                 # Código-fonte LaTeX do artigo científico escrito no formato IEEE
-├── references.bib             # Referências bibliográficas no formato BibTeX
-├── Artigo_CC_Mineracao.pdf    # Artigo final publicado e formatado em PDF
+├── .gitignore                 # Arquivo de exclusão para o Git (ignora temporários do LaTeX e caches)
 ├── result_questions_pluri.xlsx# Dataset de entrada contendo as questões extraídas da plataforma Pluri
 ├── projeto_final.ipynb        # Jupyter Notebook interativo contendo todo o fluxo do projeto
 ├── run_analysis.py            # Script Python para execução da análise base

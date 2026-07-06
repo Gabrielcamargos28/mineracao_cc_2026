@@ -20,7 +20,7 @@ env/
 *.synctex.gz
 *.pdf
 # Keep the final compiled article PDF
-!Artigo_CC_Mineracao.pdf
+!artigo/Artigo_CC_Mineracao.pdf
 
 # --- OS & System ---
 .DS_Store

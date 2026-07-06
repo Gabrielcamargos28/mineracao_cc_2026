@@ -103,6 +103,8 @@ for i in range(k):
     cluster_info.append({"cluster": i, "top_words": top_words, "count": len(df[df['cluster'] == i])})
 
 cluster_summary = pd.DataFrame(cluster_info)
-cluster_summary.to_csv(os.path.join(script_dir, 'cluster_summary.csv'), index=False)
+output_summary_dir = os.path.join(script_dir, 'advanced_results')
+os.makedirs(output_summary_dir, exist_ok=True)
+cluster_summary.to_csv(os.path.join(output_summary_dir, 'cluster_summary.csv'), index=False)
 
-print("Analysis complete. Files saved: figures/elbow_method.png, figures/clusters_pca.png, clusters_wordclouds/, cluster_summary.csv")
+print("Analysis complete. Files saved: figures/elbow_method.png, figures/clusters_pca.png, clusters_wordclouds/, advanced_results/cluster_summary.csv")
